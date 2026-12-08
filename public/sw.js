@@ -43,6 +43,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.pathname.startsWith('/api/')) {
+    return;
+  }
+
   // Next.js static chunks / fonts / icons -> Cache First
   if (
     event.request.url.includes('/_next/static/') ||

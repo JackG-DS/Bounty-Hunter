@@ -1,6 +1,8 @@
 import { NextRequest } from 'next/server';
 import { auth } from '@/lib/auth/server';
 
+export const dynamic = 'force-dynamic';
+
 const handlers = auth.handler();
 
 type RouteContext = {

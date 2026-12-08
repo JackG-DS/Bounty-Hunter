@@ -1,8 +1,16 @@
 'use client';
 
-import { createAuthClient } from '@neondatabase/auth/next';
+import { createAuthClient } from '@neondatabase/auth';
+import { BetterAuthReactAdapter } from '@neondatabase/auth/react/adapters';
 
-export const authClient = createAuthClient();
+const clientBaseUrl =
+  typeof window !== 'undefined' && window.location?.origin && window.location.origin !== 'null'
+    ? window.location.origin
+    : '';
+
+export const authClient = createAuthClient(clientBaseUrl, {
+  adapter: BetterAuthReactAdapter(),
+});
 
 export interface NeonAuthUser {
   id: string;
