@@ -5,6 +5,10 @@ import {
   ChevronDown,
   ChevronRight,
   Check,
+  History,
+  Flame,
+  Calendar,
+  CheckCircle2,
 } from 'lucide-react';
 import { useTaskContext } from '@/context/TaskContext';
 import { formatReadableDate, getTodayDateString } from '@/lib/storage';
@@ -13,10 +17,8 @@ export const HistoryView: React.FC = () => {
   const {
     historyDates,
     getTasksForDate,
-    weeklyBountyHistory,
-    currentWeekBountyPool,
-    getDateBountyTotal,
-    getTaskBountyValue,
+    streakCount,
+    dailyTasks,
   } = useTaskContext();
   const todayStr = getTodayDateString();
   const pastDates = historyDates.filter((d) => d !== todayStr);
@@ -35,139 +37,66 @@ export const HistoryView: React.FC = () => {
     }));
   };
 
-  const maxWeeklyEarned = Math.max(
-    ...weeklyBountyHistory.map((w) => w.totalAmount),
-    100
-  );
-
-  const totalAllTimeShown = weeklyBountyHistory.reduce((sum, w) => sum + w.totalAmount, 0);
-  const bestWeekEarned = Math.max(...weeklyBountyHistory.map((w) => w.totalAmount), 0);
+  const totalCompletedTasks = dailyTasks.filter((t) => t.completed).length;
 
   return (
     <div className="space-y-5 pb-12">
       {/* Overview Header */}
-      <div className="border-b border-[#E2DDD5] dark:border-[#2E2A26] pb-3">
-        <h2 className="font-serif tracking-tight font-bold text-lg sm:text-xl text-[#1F1D1A] dark:text-[#EDE8E1]">
-          Sheriff&apos;s Ledger &amp; Archive
-        </h2>
-        <p className="text-xs sm:text-sm text-[#70685E] dark:text-[#8C8479] mt-0.5">
-          Historical weekly bounty tallies and archived daily dispatches.
-        </p>
-      </div>
-
-      {/* Weekly Bounty Collection Chart Card */}
-      <div className="p-4 sm:p-5 rounded-lg bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-4">
-        <div className="flex items-start justify-between gap-3 flex-wrap">
+      <div className="p-4 sm:p-5 rounded-2xl bg-slate-900 text-white dark:bg-slate-900/90 border border-slate-800 shadow-sm">
+        <div className="flex items-center gap-3">
+          <div className="p-2.5 rounded-xl bg-slate-800 text-emerald-400 border border-slate-700 shrink-0">
+            <History className="w-5 h-5" />
+          </div>
           <div>
-            <h3 className="font-serif tracking-widest uppercase text-xs font-bold text-[#70685E] dark:text-[#8C8479]">
-              Weekly Bounty Tally
-            </h3>
-            <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-0.5">
-              MON&ndash;SUN LEDGER PERIODS (RESETS EOD SUNDAY)
+            <h2 className="text-base sm:text-lg font-bold text-white">History</h2>
+            <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+              Review past days and track your completion consistency.
             </p>
           </div>
+        </div>
+      </div>
 
-          {/* Summary KPI Pills */}
-          <div className="flex items-center gap-2 flex-wrap font-mono text-xs tracking-wider">
-            <div className="px-2.5 py-1 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413]">
-              <span className="text-[#70685E] dark:text-[#8C8479] mr-1.5">THIS WK:</span>
-              <strong className="text-[#8B5E3C] dark:text-[#D4A373] font-semibold">
-                ${currentWeekBountyPool.toLocaleString()}
-              </strong>
-            </div>
-            <div className="px-2.5 py-1 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413]">
-              <span className="text-[#70685E] dark:text-[#8C8479] mr-1.5">BEST:</span>
-              <strong className="text-[#1F1D1A] dark:text-[#EDE8E1] font-semibold">
-                ${bestWeekEarned.toLocaleString()}
-              </strong>
-            </div>
-            <div className="px-2.5 py-1 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413]">
-              <span className="text-[#70685E] dark:text-[#8C8479] mr-1.5">TOTAL:</span>
-              <strong className="text-[#1F1D1A] dark:text-[#EDE8E1] font-semibold">
-                ${totalAllTimeShown.toLocaleString()}
-              </strong>
-            </div>
+      {/* 3-Card KPI Summary Strip */}
+      <div className="grid grid-cols-3 gap-2.5">
+        <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <Flame className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+            <span className="truncate">Current Streak</span>
           </div>
+          <p className="text-xl sm:text-2xl font-bold tabular-nums text-slate-900 dark:text-white mt-1">
+            {streakCount}d
+          </p>
         </div>
 
-        {/* Bar Chart Container */}
-        <div className="pt-3 pb-1">
-          <div className="grid grid-cols-8 gap-2 items-end h-40 pt-6 border-b border-[#E2DDD5] dark:border-[#2E2A26] pb-2">
-            {weeklyBountyHistory.map((week) => {
-              const isCurrentWeek = week.isCurrentWeek;
-              const heightPercent =
-                week.totalAmount > 0
-                  ? Math.max(Math.round((week.totalAmount / maxWeeklyEarned) * 100), 10)
-                  : 4;
-
-              return (
-                <div
-                  key={week.weekStart}
-                  className="flex flex-col items-center justify-end h-full group relative"
-                  title={`${week.label}: $${week.totalAmount} collected (${week.tasksCount} ${
-                    week.tasksCount === 1 ? 'capture' : 'captures'
-                  })`}
-                >
-                  <span
-                    className={`font-mono text-[10px] tracking-wider font-semibold mb-1 ${
-                      week.totalAmount > 0
-                        ? isCurrentWeek
-                          ? 'text-[#8B5E3C] dark:text-[#D4A373]'
-                          : 'text-[#1F1D1A] dark:text-[#EDE8E1]'
-                        : 'text-[#70685E]/50 dark:text-[#8C8479]/50'
-                    }`}
-                  >
-                    ${week.totalAmount}
-                  </span>
-
-                  <div className="w-full max-w-[32px] flex-1 flex items-end justify-center">
-                    <div
-                      style={{ height: `${heightPercent}%` }}
-                      className={`w-full rounded-t-sm transition-all duration-500 ${
-                        week.totalAmount === 0
-                          ? 'bg-[#E2DDD5] dark:bg-[#2E2A26]'
-                          : isCurrentWeek
-                          ? 'bg-[#8B5E3C] dark:bg-[#D4A373]'
-                          : 'bg-[#1F1D1A]/75 dark:bg-[#EDE8E1]/75 group-hover:bg-[#1F1D1A] dark:group-hover:bg-[#EDE8E1]'
-                      }`}
-                    />
-                  </div>
-                </div>
-              );
-            })}
+        <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <Calendar className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+            <span className="truncate">Days Logged</span>
           </div>
+          <p className="text-xl sm:text-2xl font-bold tabular-nums text-slate-900 dark:text-white mt-1">
+            {pastDates.length}
+          </p>
+        </div>
 
-          {/* X-Axis Labels */}
-          <div className="grid grid-cols-8 gap-2 pt-2 text-center">
-            {weeklyBountyHistory.map((week) => {
-              const isCurrentWeek = week.isCurrentWeek;
-              const shortLabel = week.weekStart.slice(5).replace('-', '/');
-              return (
-                <div key={week.weekStart} className="flex flex-col items-center min-w-0">
-                  <span
-                    className={`font-mono text-[10px] tracking-wider uppercase truncate max-w-full ${
-                      isCurrentWeek
-                        ? 'text-[#8B5E3C] dark:text-[#D4A373] font-semibold'
-                        : 'text-[#70685E] dark:text-[#8C8479]'
-                    }`}
-                  >
-                    {isCurrentWeek ? 'Current' : shortLabel}
-                  </span>
-                </div>
-              );
-            })}
+        <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+            <span className="truncate">Tasks Completed</span>
           </div>
+          <p className="text-xl sm:text-2xl font-bold tabular-nums text-slate-900 dark:text-white mt-1">
+            {totalCompletedTasks}
+          </p>
         </div>
       </div>
 
       {/* Past Daily Logs */}
       {pastDates.length === 0 ? (
-        <div className="text-center py-10 px-4 rounded-lg border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <h3 className="font-serif tracking-tight font-bold text-[#1F1D1A] dark:text-[#EDE8E1] text-sm">
-            No Archived Daily Ledgers
+        <div className="text-center py-12 px-4 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40">
+          <h3 className="font-semibold text-slate-800 dark:text-slate-100 text-sm sm:text-base">
+            No past days yet
           </h3>
-          <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-1 max-w-xs mx-auto">
-            Past daily records will be cataloged here as each day concludes.
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto">
+            Your completed daily lists will appear here as each day wraps up.
           </p>
         </div>
       ) : (
@@ -176,80 +105,74 @@ export const HistoryView: React.FC = () => {
             const tasks = getTasksForDate(date);
             const completed = tasks.filter((t) => t.completed).length;
             const total = tasks.length;
-            const dateBounty = getDateBountyTotal(date);
+            const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
             const isExpanded = !!expandedDates[date];
 
             return (
               <div
                 key={date}
-                className="bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] rounded-lg overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
+                className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs"
               >
                 <button
                   type="button"
                   onClick={() => toggleExpand(date)}
-                  className="w-full p-3.5 flex items-center justify-between text-left hover:bg-[#F7F5F0]/50 dark:hover:bg-[#151413]/40 transition-colors"
+                  className="w-full p-4 flex items-center justify-between text-left hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
                 >
                   <div>
-                    <h4 className="font-serif tracking-tight font-bold text-sm text-[#1F1D1A] dark:text-[#EDE8E1]">
+                    <h4 className="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
                       {formatReadableDate(date)}
                     </h4>
-                    <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-0.5 uppercase">
-                      {completed} of {total} resolved ({total > 0 ? Math.round((completed / total) * 100) : 0}%)
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                      {completed} of {total} completed
                     </p>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    {dateBounty > 0 && (
-                      <span className="font-mono text-xs tracking-wider font-semibold px-2 py-0.5 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#8B5E3C] dark:text-[#D4A373]">
-                        +${dateBounty}
-                      </span>
-                    )}
+                    <span
+                      className={`text-xs font-semibold tabular-nums px-2.5 py-0.5 rounded-full ${
+                        pct === 100
+                          ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/50'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      {completed}/{total} &middot; {pct}%
+                    </span>
                     {isExpanded ? (
-                      <ChevronDown className="w-4 h-4 text-[#70685E] dark:text-[#8C8479]" />
+                      <ChevronDown className="w-4 h-4 text-slate-400" />
                     ) : (
-                      <ChevronRight className="w-4 h-4 text-[#70685E] dark:text-[#8C8479]" />
+                      <ChevronRight className="w-4 h-4 text-slate-400" />
                     )}
                   </div>
                 </button>
 
                 {isExpanded && (
-                  <div className="px-3.5 pb-3.5 pt-2 border-t border-[#E2DDD5] dark:border-[#2E2A26] space-y-1.5">
+                  <div className="px-4 pb-4 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
                     {tasks.map((task) => {
-                      const val = getTaskBountyValue(task);
+                      const displayTitle = task.title.replace(/^[💰🎁]\s*/, '');
                       return (
                         <div
                           key={task.id}
-                          className="flex items-center justify-between gap-2.5 p-2 rounded bg-[#F2EFE9]/40 dark:bg-[#181615]/50"
+                          className="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slate-50/80 dark:bg-slate-950/50"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <div
-                              className={`w-4 h-4 rounded-sm flex items-center justify-center shrink-0 ${
+                              className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${
                                 task.completed
-                                  ? 'bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413]'
-                                  : 'border border-[#70685E]/50 dark:border-[#8C8479]/50'
+                                  ? 'bg-emerald-500 text-white'
+                                  : 'border-2 border-slate-300 dark:border-slate-600'
                               }`}
                             >
-                              {task.completed && <Check className="w-3 h-3 stroke-[2.5]" />}
+                              {task.completed && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                             </div>
                             <span
                               className={`text-sm font-medium break-words ${
                                 task.completed
-                                  ? 'opacity-50 text-[#70685E] dark:text-[#8C8479] line-through'
-                                  : 'text-[#1F1D1A] dark:text-[#EDE8E1]'
+                                  ? 'opacity-55 text-slate-500 dark:text-slate-400 line-through'
+                                  : 'text-slate-800 dark:text-slate-100'
                               }`}
                             >
-                              {task.title}
+                              {displayTitle}
                             </span>
-                          </div>
-                          <div className="flex items-center gap-2 shrink-0">
-                            <span className="font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373]">
-                              ${val}
-                            </span>
-                            {task.completed && (
-                              <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-[#9E2A2B] dark:text-[#C94A4B]">
-                                [CLAIMED]
-                              </span>
-                            )}
                           </div>
                         </div>
                       );

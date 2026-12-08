@@ -65,7 +65,7 @@ export async function signUpWithEmail(
   name?: string
 ): Promise<{ user: NeonAuthUser | null; session: NeonAuthSession | null; error: Error | null }> {
   try {
-    const displayName = (name || email.split('@')[0] || 'Bounty Hunter').trim();
+    const displayName = (name || email.split('@')[0] || 'OnDeck User').trim();
     const res = await authClient.signUp.email({
       email: email.trim(),
       password,

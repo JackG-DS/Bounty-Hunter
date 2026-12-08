@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import {
+  Plus,
   FileText,
   X,
   ChevronDown,
@@ -14,18 +15,17 @@ import { useTaskContext } from '@/context/TaskContext';
 import { TaskColor } from '@/lib/types';
 
 export const TASK_COLOR_PALETTE: { id: TaskColor; name: string; bgClass: string }[] = [
-  { id: 'default', name: 'Default', bgClass: 'bg-[#70685E]/40 dark:bg-[#8C8479]/40' },
-  { id: 'red', name: 'Crimson', bgClass: 'bg-[#9E2A2B] dark:bg-[#C94A4B]' },
-  { id: 'orange', name: 'Rust', bgClass: 'bg-[#B85D3B] dark:bg-[#D47A55]' },
-  { id: 'amber', name: 'Saddle', bgClass: 'bg-[#8B5E3C] dark:bg-[#D4A373]' },
-  { id: 'emerald', name: 'Sage', bgClass: 'bg-[#4A6B53] dark:bg-[#6B9075]' },
-  { id: 'blue', name: 'Slate', bgClass: 'bg-[#4A6278] dark:bg-[#6C8CA8]' },
-  { id: 'purple', name: 'Plum', bgClass: 'bg-[#6E536E] dark:bg-[#967596]' },
+  { id: 'default', name: 'Default', bgClass: 'bg-slate-400 dark:bg-slate-500' },
+  { id: 'red', name: 'Rose', bgClass: 'bg-rose-500' },
+  { id: 'orange', name: 'Orange', bgClass: 'bg-orange-500' },
+  { id: 'amber', name: 'Amber', bgClass: 'bg-amber-500' },
+  { id: 'emerald', name: 'Emerald', bgClass: 'bg-emerald-500' },
+  { id: 'blue', name: 'Blue', bgClass: 'bg-blue-500' },
+  { id: 'purple', name: 'Violet', bgClass: 'bg-violet-500' },
 ];
 
 export const TaskInput: React.FC = () => {
   const [title, setTitle] = useState('');
-  const [bountyInput, setBountyInput] = useState('100');
   const [notes, setNotes] = useState('');
   const [color, setColor] = useState<TaskColor>('default');
   const [targetDateMode, setTargetDateMode] = useState<'today' | 'tomorrow'>('today');
@@ -41,31 +41,27 @@ export const TaskInput: React.FC = () => {
 
     const trimmedTitle = title.trim();
     const targetDate = targetDateMode === 'today' ? todayStr : tomorrowStr;
-    const parsedBounty = parseInt(bountyInput, 10);
-    const bountyAmount = !Number.isNaN(parsedBounty) && parsedBounty > 0 ? parsedBounty : 100;
 
     const result = await addDailyTask(
       trimmedTitle,
       notes.trim() || null,
       color !== 'default' ? color : null,
-      targetDate,
-      bountyAmount
+      targetDate
     );
 
     if (result.duplicate) {
-      setWarningMessage(result.message || `"${trimmedTitle}" is already posted on this board.`);
+      setWarningMessage(result.message || `"${trimmedTitle}" is already on this list.`);
       setTimeout(() => setWarningMessage(null), 3500);
       return;
     }
 
     if (result.success) {
       if (targetDateMode === 'tomorrow') {
-        setSuccessMessage(`Posted "${trimmedTitle}" to tomorrow's leads.`);
+        setSuccessMessage(`Added "${trimmedTitle}" to tomorrow's list.`);
         setTimeout(() => setSuccessMessage(null), 3500);
       }
 
       setTitle('');
-      setBountyInput('100');
       setNotes('');
       setColor('default');
       setShowDetails(false);
@@ -75,43 +71,41 @@ export const TaskInput: React.FC = () => {
 
   return (
     <div className="space-y-2.5">
-      {/* Target Date Mode Selector */}
-      <div className="flex items-center justify-between">
-        <div className="inline-flex items-center p-0.5 bg-[#FFFDF9] dark:bg-[#1E1C1A] rounded-md border border-[#E2DDD5] dark:border-[#2E2A26]">
+      {/* Target Date Mode Switcher */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="inline-flex items-center p-1 bg-slate-200/70 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
           <button
             type="button"
             onClick={() => setTargetDateMode('today')}
-            className={`px-2.5 py-1 rounded-sm font-mono text-xs tracking-wider uppercase transition-all ${
+            className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
               targetDateMode === 'today'
-                ? 'bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] font-semibold'
-                : 'text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]'
+                ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            Most Wanted
+            Today
           </button>
           <button
             type="button"
             onClick={() => setTargetDateMode('tomorrow')}
-            className={`px-2.5 py-1 rounded-sm font-mono text-xs tracking-wider uppercase transition-all ${
+            className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
               targetDateMode === 'tomorrow'
-                ? 'bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] font-semibold'
-                : 'text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]'
+                ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Tomorrow
           </button>
         </div>
 
-        <span className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] hidden sm:inline">
-          {targetDateMode === 'today'
-            ? 'DECAY: -$1/HR (MIN $20)'
-            : 'PAUSED UNTIL DAWN'}
+        <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">
+          {targetDateMode === 'today' ? "Adds to today's list" : 'Scheduled for tomorrow'}
         </span>
       </div>
 
       {/* Duplicate Warning Toast */}
       {warningMessage && (
-        <div className="p-3 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#9E2A2B] dark:border-[#C94A4B] rounded-lg text-[#9E2A2B] dark:text-[#C94A4B] font-mono text-xs tracking-wider flex items-center justify-between animate-fade-in">
+        <div className="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-xl text-rose-700 dark:text-rose-300 text-xs font-medium flex items-center justify-between animate-fade-in">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{warningMessage}</span>
@@ -120,6 +114,7 @@ export const TaskInput: React.FC = () => {
             type="button"
             onClick={() => setWarningMessage(null)}
             className="p-1 hover:opacity-75 transition-opacity"
+            aria-label="Dismiss warning"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -128,7 +123,7 @@ export const TaskInput: React.FC = () => {
 
       {/* Success Feedback for Tomorrow */}
       {successMessage && (
-        <div className="p-3 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#8B5E3C] dark:border-[#D4A373] rounded-lg text-[#8B5E3C] dark:text-[#D4A373] font-mono text-xs tracking-wider flex items-center justify-between animate-fade-in">
+        <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 rounded-xl text-emerald-700 dark:text-emerald-300 text-xs font-medium flex items-center justify-between animate-fade-in">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{successMessage}</span>
@@ -137,62 +132,44 @@ export const TaskInput: React.FC = () => {
             type="button"
             onClick={() => setSuccessMessage(null)}
             className="p-1 hover:opacity-75 transition-opacity"
+            aria-label="Dismiss notice"
           >
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
 
-      {/* Minimalist Single-Row Input Container with Hairline Border */}
+      {/* Single-Row Input Card */}
       <form
         onSubmit={handleSubmit}
-        className="bg-[#FFFDF9] dark:bg-[#1E1C1A] rounded-lg border border-[#E2DDD5] dark:border-[#2E2A26] shadow-[0_1px_3px_rgba(0,0,0,0.02)] transition-all overflow-hidden"
+        className="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs focus-within:ring-2 focus-within:ring-emerald-500/30 focus-within:border-emerald-500 transition-all overflow-hidden"
       >
         <div className="flex items-center gap-1.5 p-2">
-          {/* Task Title Input */}
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={
               targetDateMode === 'today'
-                ? 'Post a new Most Wanted notice...'
-                : 'Log a notice for tomorrow...'
+                ? 'Add a task for today...'
+                : 'Add a task for tomorrow...'
             }
-            className="flex-1 min-w-0 bg-transparent text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/60 dark:placeholder-[#8C8479]/60 font-medium text-sm sm:text-base px-2 py-1 focus:outline-none"
+            className="flex-1 min-w-0 bg-transparent text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 font-medium text-sm sm:text-base px-2.5 py-1.5 focus:outline-none"
           />
-
-          {/* Integrated Currency Bounty Field */}
-          <div
-            className="flex items-center border-l border-[#E2DDD5] dark:border-[#2E2A26] pl-2.5 pr-1 shrink-0"
-            title="Starting bounty amount ($)"
-          >
-            <span className="font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] select-none">
-              $
-            </span>
-            <input
-              type="number"
-              min={1}
-              max={9999}
-              value={bountyInput}
-              onChange={(e) => setBountyInput(e.target.value)}
-              aria-label="Bounty reward amount"
-              className="w-16 bg-transparent font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] placeholder-[#70685E]/50 focus:outline-none px-1 py-1"
-            />
-          </div>
 
           {/* Toggle Details / Notes Button */}
           <button
             type="button"
             onClick={() => setShowDetails(!showDetails)}
-            title={showDetails ? 'Hide details' : 'Add notes or category color'}
-            className={`p-1.5 rounded border transition-colors shrink-0 flex items-center gap-0.5 ${
+            title={showDetails ? 'Hide details' : 'Add notes or color tag'}
+            aria-label={showDetails ? 'Hide task details' : 'Add notes or color tag'}
+            className={`p-2 rounded-xl border transition-colors shrink-0 flex items-center gap-0.5 ${
               showDetails || notes.trim() || color !== 'default'
-                ? 'border-[#8B5E3C] dark:border-[#D4A373] text-[#8B5E3C] dark:text-[#D4A373] bg-[#F7F5F0] dark:bg-[#151413]'
-                : 'border-transparent text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]'
+                ? 'border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40'
+                : 'border-transparent text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <FileText className="w-3.5 h-3.5" />
+            <FileText className="w-4 h-4" />
             {showDetails ? (
               <ChevronUp className="w-3 h-3" />
             ) : (
@@ -200,27 +177,28 @@ export const TaskInput: React.FC = () => {
             )}
           </button>
 
-          {/* Submit Button: Minimal Solid Ink Button */}
+          {/* Submit Button */}
           <button
             type="submit"
             disabled={!title.trim()}
             aria-label={targetDateMode === 'today' ? 'Add task to today' : 'Add task to tomorrow'}
-            className="bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 disabled:opacity-40 text-xs font-medium uppercase tracking-wider px-3.5 py-2 rounded-md transition-opacity shrink-0"
+            className="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 active:scale-95 disabled:opacity-40 disabled:hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-xs transition-all shrink-0"
           >
-            Post
+            <Plus className="w-4 h-4 stroke-[2.5]" />
+            <span>Add</span>
           </button>
         </div>
 
-        {/* Expandable Details: Notes & Color Picker */}
+        {/* Expandable Details: Notes & Color Tag */}
         {showDetails && (
-          <div className="p-3 pt-2.5 border-t border-[#E2DDD5] dark:border-[#2E2A26] animate-fade-in space-y-3">
+          <div className="p-3.5 pt-3 border-t border-slate-100 dark:border-slate-800 animate-fade-in space-y-3 bg-slate-50/60 dark:bg-slate-950/40">
             {/* Color Palette Selector */}
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-xs tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] flex items-center gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
                 <Palette className="w-3.5 h-3.5" />
-                <span>Category Border:</span>
+                <span>Color Tag</span>
               </span>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 {TASK_COLOR_PALETTE.map((p) => (
                   <button
                     key={p.id}
@@ -228,10 +206,10 @@ export const TaskInput: React.FC = () => {
                     onClick={() => setColor(p.id)}
                     title={p.name}
                     aria-label={`Color ${p.name}`}
-                    className={`w-4 h-4 rounded-sm transition-transform ${p.bgClass} ${
+                    className={`w-4 h-4 rounded-full transition-transform ${p.bgClass} ${
                       color === p.id
-                        ? 'ring-1 ring-[#1F1D1A] dark:ring-[#EDE8E1] ring-offset-1 ring-offset-[#FFFDF9] dark:ring-offset-[#1E1C1A] scale-110'
-                        : 'opacity-70 hover:opacity-100'
+                        ? 'ring-2 ring-slate-900 dark:ring-white ring-offset-2 ring-offset-white dark:ring-offset-slate-900 scale-110'
+                        : 'opacity-75 hover:opacity-100'
                     }`}
                   />
                 ))}
@@ -239,14 +217,14 @@ export const TaskInput: React.FC = () => {
             </div>
 
             {/* Notes Input */}
-            <div className="space-y-1">
-              <div className="flex items-center justify-between font-mono text-xs tracking-wider uppercase text-[#70685E] dark:text-[#8C8479]">
-                <span>Dispatch Notes &amp; Sub-items</span>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-400">
+                <span>Notes</span>
                 {notes && (
                   <button
                     type="button"
                     onClick={() => setNotes('')}
-                    className="hover:text-[#9E2A2B] dark:hover:text-[#C94A4B] flex items-center gap-0.5"
+                    className="text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 flex items-center gap-0.5 transition-colors"
                   >
                     <X className="w-3 h-3" />
                     <span>Clear</span>
@@ -257,8 +235,8 @@ export const TaskInput: React.FC = () => {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 rows={2}
-                placeholder="Add particulars, checklist items, or context..."
-                className="w-full bg-[#F2EFE9]/40 dark:bg-[#181615]/50 p-2.5 rounded text-xs font-mono border border-[#E2DDD5] dark:border-[#2E2A26] text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/60 dark:placeholder-[#8C8479]/60 focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#D4A373] leading-relaxed resize-y"
+                placeholder="Add notes, details, or subtasks..."
+                className="w-full bg-white dark:bg-slate-900 p-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 leading-relaxed resize-y"
               />
             </div>
           </div>

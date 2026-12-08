@@ -3,14 +3,14 @@ import './globals.css';
 import { TaskProvider } from '@/context/TaskContext';
 
 export const metadata: Metadata = {
-  title: 'Bounty Hunter - Most Wanted & Bounties PWA',
+  title: 'OnDeck — Daily To-Do & On Deck Queue',
   description:
-    'Track your Most Wanted targets and claim extra Bounties. A responsive, mobile-first Wanted Poster To-Do List PWA.',
+    'A modern daily to-do list app with an On Deck queue that keeps you moving when you finish today’s tasks.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'Bounty Hunter',
+    title: 'OnDeck',
   },
   icons: {
     icon: '/icons/icon-192.svg',
@@ -24,7 +24,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: 'cover',
-  themeColor: '#151413',
+  themeColor: '#0f172a',
 };
 
 export default function RootLayout({
@@ -34,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="antialiased font-sans bg-[#F7F5F0] dark:bg-[#151413] text-[#1F1D1A] dark:text-[#EDE8E1] select-none sm:select-auto">
+      <body className="antialiased font-sans bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 select-none sm:select-auto">
         <TaskProvider>
           {children}
         </TaskProvider>
@@ -47,10 +47,10 @@ export default function RootLayout({
                 window.addEventListener('load', function() {
                   navigator.serviceWorker.register('/sw.js').then(
                     function(registration) {
-                      console.log('Bounty Hunter ServiceWorker registered with scope: ', registration.scope);
+                      console.log('OnDeck ServiceWorker registered with scope: ', registration.scope);
                     },
                     function(err) {
-                      console.log('Bounty Hunter ServiceWorker registration failed: ', err);
+                      console.log('OnDeck ServiceWorker registration failed: ', err);
                     }
                   );
                 });

@@ -27,12 +27,12 @@ interface TaskItemProps {
 }
 
 export const COLOR_ACCENTS: Record<string, { borderLeft: string }> = {
-  red: { borderLeft: 'border-l-[3px] border-l-[#9E2A2B] dark:border-l-[#C94A4B]' },
-  orange: { borderLeft: 'border-l-[3px] border-l-[#B85D3B] dark:border-l-[#D47A55]' },
-  amber: { borderLeft: 'border-l-[3px] border-l-[#8B5E3C] dark:border-l-[#D4A373]' },
-  emerald: { borderLeft: 'border-l-[3px] border-l-[#4A6B53] dark:border-l-[#6B9075]' },
-  blue: { borderLeft: 'border-l-[3px] border-l-[#4A6278] dark:border-l-[#6C8CA8]' },
-  purple: { borderLeft: 'border-l-[3px] border-l-[#6E536E] dark:border-l-[#967596]' },
+  red: { borderLeft: 'border-l-4 border-l-rose-500' },
+  orange: { borderLeft: 'border-l-4 border-l-orange-500' },
+  amber: { borderLeft: 'border-l-4 border-l-amber-500' },
+  emerald: { borderLeft: 'border-l-4 border-l-emerald-500' },
+  blue: { borderLeft: 'border-l-4 border-l-blue-500' },
+  purple: { borderLeft: 'border-l-4 border-l-violet-500' },
   default: { borderLeft: '' },
 };
 
@@ -43,17 +43,14 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
     updateDailyTaskNotes,
     updateDailyTaskColor,
     deleteDailyTask,
-    getTaskBountyValue,
-    getTaskMinutesUntilDecay,
     isTaskBonus,
   } = useTaskContext();
 
-  const bountyValue = getTaskBountyValue(task);
-  const minutesUntilDecay = getTaskMinutesUntilDecay(task);
-  const isBonus = isTaskBonus(task);
+  const isOnDeck = isTaskBonus(task);
+  const displayTitle = task.title.replace(/^[💰🎁]\s*/, '');
 
   const [isEditingTitle, setIsEditingTitle] = useState(false);
-  const [editTitle, setEditTitle] = useState(task.title);
+  const [editTitle, setEditTitle] = useState(displayTitle);
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [isEditingNotes, setIsEditingNotes] = useState(false);
@@ -81,6 +78,10 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
   };
 
   useEffect(() => {
+    setEditTitle(task.title.replace(/^[💰🎁]\s*/, ''));
+  }, [task.title]);
+
+  useEffect(() => {
     setEditNotes(task.notes || '');
   }, [task.notes]);
 
@@ -105,7 +106,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
     if (editTitle.trim()) {
       updateDailyTaskTitle(task.id, editTitle.trim());
     } else {
-      setEditTitle(task.title);
+      setEditTitle(displayTitle);
     }
     setIsEditingTitle(false);
   };
@@ -122,7 +123,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
     if (e.key === 'Enter') {
       handleSaveTitle();
     } else if (e.key === 'Escape') {
-      setEditTitle(task.title);
+      setEditTitle(displayTitle);
       setIsEditingTitle(false);
     }
   };
@@ -135,12 +136,12 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
     <div
       ref={setNodeRef}
       style={style}
-      className={`group relative rounded-lg border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.02)] transition-all select-none ${
+      className={`group relative rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-3.5 shadow-xs transition-all select-none ${
         accent.borderLeft
       } ${
         isDragging
-          ? 'z-50 opacity-95 ring-1 ring-[#8B5E3C] dark:ring-[#D4A373]'
-          : 'hover:border-[#70685E]/40 dark:hover:border-[#8C8479]/40'
+          ? 'z-50 opacity-95 ring-2 ring-emerald-500/50 shadow-lg'
+          : 'hover:border-slate-300 dark:hover:border-slate-700'
       }`}
     >
       {/* Main Task Row */}
@@ -152,24 +153,24 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
             aria-label="Drag to reorder task"
             {...attributes}
             {...listeners}
-            className="cursor-grab active:cursor-grabbing p-0.5 -ml-1 text-[#70685E]/60 dark:text-[#8C8479]/60 hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] transition-colors touch-none focus:outline-none shrink-0"
+            className="cursor-grab active:cursor-grabbing p-0.5 -ml-1 text-slate-300 dark:text-slate-600 hover:text-slate-500 dark:hover:text-slate-400 transition-colors touch-none focus:outline-none shrink-0"
           >
-            <GripVertical className="w-3.5 h-3.5" />
+            <GripVertical className="w-4 h-4" />
           </button>
         )}
 
-        {/* Square Brass / Ink Checkbox */}
+        {/* Circular Checkbox */}
         <button
           type="button"
           onClick={() => toggleDailyTask(task.id)}
           aria-label={task.completed ? 'Mark task as incomplete' : 'Mark task as complete'}
-          className={`w-4 h-4 rounded-sm flex items-center justify-center shrink-0 transition-colors ${
+          className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-all ${
             task.completed
-              ? 'border border-[#1F1D1A] dark:border-[#EDE8E1] bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413]'
-              : 'border border-[#70685E]/50 dark:border-[#8C8479]/50 hover:border-[#1F1D1A] dark:hover:border-[#EDE8E1] bg-transparent'
+              ? 'bg-emerald-500 border border-emerald-500 text-white shadow-xs'
+              : 'border-2 border-slate-300 dark:border-slate-600 hover:border-emerald-500 dark:hover:border-emerald-400 bg-transparent'
           }`}
         >
-          {task.completed && <Check className="w-3 h-3 stroke-[2.5]" />}
+          {task.completed && <Check className="w-3 h-3 stroke-[3]" />}
         </button>
 
         {/* Task Title / Inline Edit */}
@@ -182,12 +183,12 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
                 onKeyDown={handleTitleKeyDown}
-                className="w-full bg-[#F7F5F0] dark:bg-[#151413] border border-[#8B5E3C] dark:border-[#D4A373] rounded px-2.5 py-1 text-sm font-medium text-[#1F1D1A] dark:text-[#EDE8E1] focus:outline-none"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-emerald-500 rounded-xl px-2.5 py-1 text-sm font-medium text-slate-900 dark:text-white focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleSaveTitle}
-                className="p-1 text-[#8B5E3C] dark:text-[#D4A373] hover:opacity-80"
+                className="p-1.5 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 rounded-lg"
                 title="Save title"
               >
                 <CheckCheck className="w-4 h-4" />
@@ -195,50 +196,32 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
               <button
                 type="button"
                 onClick={() => {
-                  setEditTitle(task.title);
+                  setEditTitle(displayTitle);
                   setIsEditingTitle(false);
                 }}
-                className="p-1 text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]"
+                className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg"
                 title="Cancel"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
           ) : (
-            <div className="flex items-baseline gap-2 flex-wrap">
+            <div className="flex items-center gap-2 flex-wrap">
               <span
                 onClick={() => toggleDailyTask(task.id)}
                 className={`font-medium text-sm sm:text-base break-words cursor-pointer transition-all ${
                   task.completed
-                    ? 'opacity-50 text-[#70685E] dark:text-[#8C8479] line-through'
-                    : 'text-[#1F1D1A] dark:text-[#EDE8E1]'
+                    ? 'opacity-50 text-slate-400 dark:text-slate-500 line-through'
+                    : 'text-slate-800 dark:text-slate-100'
                 }`}
               >
-                {task.title}
+                {displayTitle}
               </span>
 
-              {/* Bounty Value Ledger Entry */}
-              <span
-                className="font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] shrink-0"
-                title={
-                  isBonus
-                    ? task.completed
-                      ? 'Bounty reward claimed: +$10 added to weekly pool'
-                      : 'Bonus Bounty contract: Fixed $10 value (no decay)'
-                    : task.completed
-                    ? `Most Wanted reward claimed: +$${bountyValue} added to weekly pool`
-                    : bountyValue <= 20
-                    ? 'Minimum floor reached ($20)'
-                    : `Decreases by $1/hr (min $20). Next -$1 in ${minutesUntilDecay ?? 60}m`
-                }
-              >
-                ${bountyValue}
-              </span>
-
-              {/* Completed Status Tag */}
-              {task.completed && (
-                <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-[#9E2A2B] dark:text-[#C94A4B] shrink-0">
-                  [CLAIMED]
+              {/* On Deck Badge */}
+              {isOnDeck && (
+                <span className="inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/50 shrink-0">
+                  On Deck
                 </span>
               )}
 
@@ -247,10 +230,10 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
                 <button
                   type="button"
                   onClick={() => setIsExpanded(true)}
-                  className="inline-flex items-center gap-1 font-mono text-[10px] tracking-wider uppercase px-1.5 py-0.5 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] transition-colors"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
                   title="View notes"
                 >
-                  <FileText className="w-2.5 h-2.5" />
+                  <FileText className="w-3 h-3" />
                   <span>Notes</span>
                 </button>
               )}
@@ -266,16 +249,16 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
               onClick={() => setIsExpanded(!isExpanded)}
               aria-label={isExpanded ? 'Collapse notes' : 'Expand notes'}
               title={isExpanded ? 'Collapse details' : 'Expand details & notes'}
-              className={`p-1 rounded text-xs flex items-center transition-colors ${
+              className={`p-1.5 rounded-lg text-xs flex items-center transition-colors ${
                 isExpanded || hasNotes
-                  ? 'text-[#1F1D1A] dark:text-[#EDE8E1]'
-                  : 'text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] opacity-90 sm:opacity-0 group-hover:opacity-100'
+                  ? 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 opacity-90 sm:opacity-0 group-hover:opacity-100'
               }`}
             >
               {isExpanded ? (
-                <ChevronUp className="w-3.5 h-3.5" />
+                <ChevronUp className="w-4 h-4" />
               ) : (
-                <ChevronDown className="w-3.5 h-3.5" />
+                <ChevronDown className="w-4 h-4" />
               )}
             </button>
 
@@ -283,45 +266,45 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
               type="button"
               onClick={() => setIsEditingTitle(true)}
               aria-label="Edit task title"
-              className="p-1 text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] rounded transition-colors opacity-90 sm:opacity-0 group-hover:opacity-100"
+              className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors opacity-90 sm:opacity-0 group-hover:opacity-100"
             >
-              <Edit3 className="w-3.5 h-3.5" />
+              <Edit3 className="w-4 h-4" />
             </button>
 
             <button
               type="button"
               onClick={() => deleteDailyTask(task.id)}
               aria-label="Delete task"
-              className="p-1 text-[#70685E] dark:text-[#8C8479] hover:text-[#9E2A2B] dark:hover:text-[#C94A4B] rounded transition-colors opacity-90 sm:opacity-0 group-hover:opacity-100"
+              className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors opacity-90 sm:opacity-0 group-hover:opacity-100"
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <Trash2 className="w-4 h-4" />
             </button>
           </div>
         )}
       </div>
 
-      {/* Expandable Notes Drawer / Accordion */}
+      {/* Expandable Notes Drawer */}
       {isExpanded && (
-        <div className="mt-3 pt-2.5 border-t border-[#E2DDD5] dark:border-[#2E2A26] animate-fade-in space-y-2.5">
+        <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 animate-fade-in space-y-2.5">
           {isEditingNotes ? (
             <div className="space-y-2.5">
               {/* Color Selector in Edit Mode */}
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] flex items-center gap-1">
-                  <Palette className="w-3 h-3" />
-                  <span>Category Border:</span>
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                  <Palette className="w-3.5 h-3.5" />
+                  <span>Color Tag</span>
                 </span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   {TASK_COLOR_PALETTE.map((p) => (
                     <button
                       key={p.id}
                       type="button"
                       onClick={() => setSelectedColor(p.id)}
                       title={p.name}
-                      className={`w-3.5 h-3.5 rounded-sm transition-transform ${p.bgClass} ${
+                      className={`w-4 h-4 rounded-full transition-transform ${p.bgClass} ${
                         selectedColor === p.id
-                          ? 'ring-1 ring-[#1F1D1A] dark:ring-[#EDE8E1] ring-offset-1 ring-offset-[#FFFDF9] dark:ring-offset-[#1E1C1A] scale-110'
-                          : 'opacity-70 hover:opacity-100'
+                          ? 'ring-2 ring-slate-900 dark:ring-white ring-offset-2 ring-offset-white dark:ring-offset-slate-900 scale-110'
+                          : 'opacity-75 hover:opacity-100'
                       }`}
                     />
                   ))}
@@ -330,16 +313,16 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
 
               {/* Notes Textarea */}
               <div className="space-y-1">
-                <div className="flex items-center justify-between font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479]">
-                  <span>Ledger Notes / Checklist</span>
+                <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <span>Notes</span>
                 </div>
                 <textarea
                   ref={notesTextareaRef}
                   value={editNotes}
                   onChange={(e) => setEditNotes(e.target.value)}
                   rows={3}
-                  placeholder="Add ledger notes, sub-items, or coordinates..."
-                  className="w-full bg-[#F2EFE9]/40 dark:bg-[#181615]/50 p-2.5 rounded text-xs font-mono border border-[#E2DDD5] dark:border-[#2E2A26] text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/60 dark:placeholder-[#8C8479]/60 focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#D4A373] leading-relaxed resize-y"
+                  placeholder="Add notes, details, or subtasks..."
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 p-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 leading-relaxed resize-y"
                 />
               </div>
 
@@ -351,16 +334,16 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
                     setSelectedColor((task.color as TaskColor) || 'default');
                     setIsEditingNotes(false);
                   }}
-                  className="px-2.5 py-1 font-mono text-xs uppercase tracking-wider rounded border border-[#E2DDD5] dark:border-[#2E2A26] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] transition-colors"
+                  className="px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveNotes}
-                  className="bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 text-xs font-medium uppercase tracking-wider px-3 py-1 rounded-md transition-all flex items-center gap-1"
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1"
                 >
-                  <Save className="w-3 h-3" />
+                  <Save className="w-3.5 h-3.5" />
                   <span>Save</span>
                 </button>
               </div>
@@ -370,15 +353,15 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
               {hasNotes ? (
                 <div
                   onClick={() => setIsEditingNotes(true)}
-                  className="cursor-pointer bg-[#F2EFE9]/40 dark:bg-[#181615]/50 p-2.5 rounded text-xs font-mono text-[#1F1D1A] dark:text-[#EDE8E1] border border-transparent hover:border-[#E2DDD5] dark:hover:border-[#2E2A26] transition-all"
+                  className="cursor-pointer bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all"
                   title="Click to edit notes"
                 >
                   <div className="whitespace-pre-wrap leading-relaxed">
                     {task.notes}
                   </div>
-                  <div className="mt-2 pt-1.5 border-t border-[#E2DDD5]/60 dark:border-[#2E2A26]/60 flex items-center justify-between text-[10px] uppercase tracking-wider text-[#70685E] dark:text-[#8C8479]">
+                  <div className="mt-2 pt-1.5 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-[11px] text-slate-400">
                     <span className="flex items-center gap-1">
-                      <Edit3 className="w-2.5 h-2.5" /> Edit notes or border color
+                      <Edit3 className="w-3 h-3" /> Edit notes or color tag
                     </span>
                   </div>
                 </div>
@@ -386,10 +369,10 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
                 <button
                   type="button"
                   onClick={() => setIsEditingNotes(true)}
-                  className="w-full bg-[#F2EFE9]/40 dark:bg-[#181615]/50 p-2.5 rounded text-xs font-mono tracking-wider text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] border border-[#E2DDD5] dark:border-[#2E2A26] transition-colors flex items-center justify-center gap-1.5"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 border border-dashed border-slate-200 dark:border-slate-700 transition-colors flex items-center justify-center gap-1.5"
                 >
-                  <Plus className="w-3 h-3" />
-                  <span>Add notes, checklist items, or category color</span>
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add notes or color tag</span>
                 </button>
               )}
             </div>

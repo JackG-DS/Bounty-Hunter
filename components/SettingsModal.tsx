@@ -11,6 +11,7 @@ import {
   Copy,
   Check,
   Database,
+  Settings,
 } from 'lucide-react';
 import { useTaskContext } from '@/context/TaskContext';
 import { SupabaseConfig } from '@/lib/types';
@@ -79,7 +80,7 @@ export const SettingsModal: React.FC = () => {
     const blobUrl = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = blobUrl;
-    a.download = `bounty-hunter-backup-${getLocalDateString()}.json`;
+    a.download = `ondeck-backup-${getLocalDateString()}.json`;
     a.click();
     URL.revokeObjectURL(blobUrl);
   };
@@ -97,7 +98,7 @@ create table if not exists public.daily_tasks (
   created_at timestamptz not null default timezone('utc'::text, now())
 );
 
--- 2. Create Bonus Pool Tasks Table
+-- 2. Create On Deck Pool Tasks Table
 create table if not exists public.pool_tasks (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references neon_auth."user"(id) on delete cascade,
@@ -137,26 +138,33 @@ create table if not exists public.user_settings (
   return (
     <div className="space-y-5 pb-12 animate-fade-in">
       {/* Page Title */}
-      <div className="border-b border-[#E2DDD5] dark:border-[#2E2A26] pb-3">
-        <h2 className="font-serif tracking-tight font-bold text-lg sm:text-xl text-[#1F1D1A] dark:text-[#EDE8E1]">
-          Settings &amp; Telegraph Sync
-        </h2>
-        <p className="text-xs sm:text-sm text-[#70685E] dark:text-[#8C8479] mt-0.5">
-          Manage Neon Serverless Postgres synchronization, Neon Auth credentials, and ledger preferences.
-        </p>
+      <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="flex items-center gap-3">
+          <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0">
+            <Settings className="w-5 h-5" />
+          </div>
+          <div>
+            <h2 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+              Settings &amp; Sync
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              Manage Neon cloud synchronization, account credentials, and app preferences.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Neon Auth User Authentication Card */}
       <AuthCard />
 
       {/* Neon Cloud Sync Config Card */}
-      <div className="p-4 sm:p-5 rounded-lg bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-4">
-        <div className="flex items-center justify-between">
+      <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+        <div className="flex items-center justify-between gap-2">
           <div>
-            <h3 className="font-serif tracking-tight font-bold text-sm sm:text-base text-[#1F1D1A] dark:text-[#EDE8E1]">
+            <h3 className="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
               Neon Cloud Sync
             </h3>
-            <p className="text-xs text-[#70685E] dark:text-[#8C8479] mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Powered by Neon Serverless Postgres &amp; Neon Auth.
             </p>
           </div>
@@ -164,10 +172,10 @@ create table if not exists public.user_settings (
           <button
             type="button"
             onClick={handleToggleEnabled}
-            className={`font-mono text-xs tracking-wider uppercase px-2.5 py-1 rounded border transition-colors ${
+            className={`text-xs font-semibold px-3 py-1.5 rounded-xl border transition-colors ${
               enabled
-                ? 'bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] border-[#1F1D1A] dark:border-[#EDE8E1] font-semibold'
-                : 'bg-[#F7F5F0] dark:bg-[#151413] text-[#70685E] dark:text-[#8C8479] border-[#E2DDD5] dark:border-[#2E2A26]'
+                ? 'bg-emerald-600 text-white border-emerald-600'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
             }`}
           >
             {enabled ? 'Enabled' : 'Disabled'}
@@ -175,36 +183,37 @@ create table if not exists public.user_settings (
         </div>
 
         {/* Sync Status Badge */}
-        <div className="flex items-center justify-between p-2.5 bg-[#F7F5F0] dark:bg-[#151413] border border-[#E2DDD5] dark:border-[#2E2A26] rounded font-mono text-xs tracking-wider">
+        <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 rounded-xl text-xs">
           <div className="flex items-center gap-2">
-            <span className="text-[#70685E] dark:text-[#8C8479] uppercase">Status:</span>
+            <span className="text-slate-500 dark:text-slate-400 font-medium">Status:</span>
             <span
               className={`font-semibold flex items-center gap-1 ${
                 isSyncing
-                  ? 'text-[#8B5E3C] dark:text-[#D4A373]'
+                  ? 'text-emerald-600 dark:text-emerald-400'
                   : syncStatus === 'synced'
-                  ? 'text-[#1F1D1A] dark:text-[#EDE8E1]'
+                  ? 'text-emerald-600 dark:text-emerald-400'
                   : syncStatus === 'error'
-                  ? 'text-[#9E2A2B] dark:text-[#C94A4B]'
-                  : 'text-[#70685E] dark:text-[#8C8479]'
+                  ? 'text-rose-600 dark:text-rose-400'
+                  : 'text-slate-600 dark:text-slate-300'
               }`}
             >
               {isSyncing ? (
-                <RefreshCw className="w-3 h-3 animate-spin" />
+                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
               ) : syncStatus === 'synced' ? (
-                <CheckCircle2 className="w-3 h-3" />
+                <CheckCircle2 className="w-3.5 h-3.5" />
               ) : syncStatus === 'error' ? (
-                <AlertCircle className="w-3 h-3" />
+                <AlertCircle className="w-3.5 h-3.5" />
               ) : null}
-              {isSyncing ? 'SYNCING...' : syncStatus.toUpperCase()}
+              {isSyncing ? 'Syncing...' : syncStatus.charAt(0).toUpperCase() + syncStatus.slice(1)}
             </span>
           </div>
 
           {enabled && (
             <button
+              type="button"
               onClick={() => refreshTasks()}
               disabled={isSyncing}
-              className="px-2.5 py-1 font-mono text-xs uppercase tracking-wider bg-[#FFFDF9] dark:bg-[#1E1C1A] text-[#1F1D1A] dark:text-[#EDE8E1] border border-[#E2DDD5] dark:border-[#2E2A26] rounded hover:border-[#8B5E3C] dark:hover:border-[#D4A373] transition-colors flex items-center gap-1"
+              className="px-2.5 py-1 text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg hover:border-emerald-400 dark:hover:border-emerald-600 transition-colors flex items-center gap-1"
             >
               <RefreshCw className={`w-3 h-3 ${isSyncing ? 'animate-spin' : ''}`} />
               <span>{isSyncing ? 'Syncing' : 'Sync Now'}</span>
@@ -214,34 +223,34 @@ create table if not exists public.user_settings (
 
         {/* Neon Service Status Summary */}
         {neonStatus && (
-          <div className="p-2.5 bg-[#F7F5F0] dark:bg-[#151413] border border-[#E2DDD5] dark:border-[#2E2A26] rounded font-mono text-xs tracking-wider space-y-1.5">
+          <div className="p-3 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 rounded-xl text-xs space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-[#70685E] dark:text-[#8C8479] flex items-center gap-1.5">
+              <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <Database className="w-3.5 h-3.5" />
-                <span>NEON POSTGRES ({neonStatus.branch}):</span>
+                <span>Neon Postgres ({neonStatus.branch}):</span>
               </span>
               <span
                 className={
                   neonStatus.databaseConnected
-                    ? 'text-[#1F1D1A] dark:text-[#EDE8E1] font-semibold'
-                    : 'text-[#9E2A2B] dark:text-[#C94A4B] font-semibold'
+                    ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                    : 'text-rose-600 dark:text-rose-400 font-semibold'
                 }
               >
                 {neonStatus.databaseConnected
-                  ? `CONNECTED (${neonStatus.databaseName || 'neondb'})`
-                  : 'DISCONNECTED'}
+                  ? `Connected (${neonStatus.databaseName || 'neondb'})`
+                  : 'Disconnected'}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#70685E] dark:text-[#8C8479]">NEON AUTH:</span>
+              <span className="text-slate-500 dark:text-slate-400">Neon Auth:</span>
               <span
                 className={
                   neonStatus.authConfigured
-                    ? 'text-[#1F1D1A] dark:text-[#EDE8E1] font-semibold'
-                    : 'text-[#9E2A2B] dark:text-[#C94A4B] font-semibold'
+                    ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                    : 'text-rose-600 dark:text-rose-400 font-semibold'
                 }
               >
-                {neonStatus.authConfigured ? 'CONFIGURED' : 'NOT CONFIGURED'}
+                {neonStatus.authConfigured ? 'Configured' : 'Not Configured'}
               </span>
             </div>
           </div>
@@ -251,7 +260,7 @@ create table if not exists public.user_settings (
           <button
             type="button"
             onClick={() => setShowSql(!showSql)}
-            className="font-mono text-xs tracking-wider uppercase text-[#8B5E3C] dark:text-[#D4A373] hover:underline flex items-center gap-1"
+            className="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1.5"
           >
             <Code2 className="w-3.5 h-3.5" />
             <span>{showSql ? 'Hide SQL Schema' : 'View SQL Schema'}</span>
@@ -260,19 +269,19 @@ create table if not exists public.user_settings (
 
         {/* SQL Snippet View */}
         {showSql && (
-          <div className="p-3 bg-[#F2EFE9]/40 dark:bg-[#181615]/50 border border-[#E2DDD5] dark:border-[#2E2A26] rounded text-xs space-y-2 mt-2">
-            <div className="flex items-center justify-between font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479]">
-              <span>NEON POSTGRES SQL SCHEMA</span>
+          <div className="p-3 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 rounded-xl text-xs space-y-2 mt-2">
+            <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span>Neon Postgres SQL Schema</span>
               <button
                 type="button"
                 onClick={copySql}
-                className="hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] flex items-center gap-1"
+                className="hover:text-slate-900 dark:hover:text-white flex items-center gap-1"
               >
-                {copiedSchema ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                {copiedSchema ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedSchema ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
-            <pre className="overflow-x-auto text-[11px] font-mono leading-relaxed p-2.5 bg-[#F7F5F0] dark:bg-[#151413] border border-[#E2DDD5] dark:border-[#2E2A26] rounded max-h-56 text-[#1F1D1A] dark:text-[#EDE8E1]">
+            <pre className="overflow-x-auto text-[11px] font-mono leading-relaxed p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl max-h-56 text-slate-800 dark:text-slate-200">
               {schemaSQL}
             </pre>
           </div>
@@ -280,96 +289,100 @@ create table if not exists public.user_settings (
       </div>
 
       {/* App Preferences */}
-      <div className="p-4 sm:p-5 rounded-lg bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-3">
-        <h3 className="font-serif tracking-widest uppercase text-xs font-bold text-[#70685E] dark:text-[#8C8479]">
-          Ledger Preferences &amp; Schedule
+      <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          App Preferences
         </h3>
 
         {/* Daily Reset Time Picker */}
-        <div className="flex items-center justify-between py-2 border-b border-[#E2DDD5] dark:border-[#2E2A26]">
+        <div className="flex items-center justify-between gap-3 py-2 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <p className="text-sm font-medium text-[#1F1D1A] dark:text-[#EDE8E1]">
-              Daily Rollover Hour
+            <p className="text-sm font-medium text-slate-900 dark:text-white">
+              Daily Reset Time
             </p>
-            <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479]">
-              Time when resolved tasks archive and unresolved notices carry forward
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Time when completed tasks archive and incomplete tasks roll over
             </p>
           </div>
           <input
             type="time"
             value={settings.reset_time || '04:00'}
             onChange={(e) => updateSettings({ reset_time: e.target.value })}
-            className="px-2.5 py-1 font-mono text-xs font-semibold rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#1F1D1A] dark:text-[#EDE8E1] focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#D4A373]"
+            className="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
           />
         </div>
 
         {/* Sound FX Toggle */}
-        <div className="flex items-center justify-between py-1.5 border-b border-[#E2DDD5] dark:border-[#2E2A26]">
+        <div className="flex items-center justify-between gap-3 py-1.5 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <p className="text-sm font-medium text-[#1F1D1A] dark:text-[#EDE8E1]">
-              Audible Chimes
+            <p className="text-sm font-medium text-slate-900 dark:text-white">
+              Completion Sounds
             </p>
-            <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479]">
-              Subtle audio tone when marking a notice as claimed
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Play a subtle chime when completing tasks
             </p>
           </div>
           <button
+            type="button"
             onClick={() => updateSettings({ soundEnabled: !settings.soundEnabled })}
-            className={`px-3 py-1 rounded border font-mono text-xs tracking-wider uppercase transition-colors ${
+            className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${
               settings.soundEnabled
-                ? 'bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] border-[#1F1D1A] dark:border-[#EDE8E1] font-semibold'
-                : 'bg-[#F7F5F0] dark:bg-[#151413] text-[#70685E] dark:text-[#8C8479] border-[#E2DDD5] dark:border-[#2E2A26]'
+                ? 'bg-emerald-600 text-white border-emerald-600'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
             }`}
           >
-            {settings.soundEnabled ? 'ON' : 'OFF'}
+            {settings.soundEnabled ? 'On' : 'Off'}
           </button>
         </div>
 
         {/* Confetti Toggle */}
-        <div className="flex items-center justify-between py-1">
+        <div className="flex items-center justify-between gap-3 py-1">
           <div>
-            <p className="text-sm font-medium text-[#1F1D1A] dark:text-[#EDE8E1]">
-              Completion Flourish
+            <p className="text-sm font-medium text-slate-900 dark:text-white">
+              Celebration Confetti
             </p>
-            <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479]">
-              Visual celebration when the daily board is cleared
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Show confetti when you finish all tasks for the day
             </p>
           </div>
           <button
+            type="button"
             onClick={() => updateSettings({ confettiEnabled: !settings.confettiEnabled })}
-            className={`px-3 py-1 rounded border font-mono text-xs tracking-wider uppercase transition-colors ${
+            className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${
               settings.confettiEnabled
-                ? 'bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] border-[#1F1D1A] dark:border-[#EDE8E1] font-semibold'
-                : 'bg-[#F7F5F0] dark:bg-[#151413] text-[#70685E] dark:text-[#8C8479] border-[#E2DDD5] dark:border-[#2E2A26]'
+                ? 'bg-emerald-600 text-white border-emerald-600'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
             }`}
           >
-            {settings.confettiEnabled ? 'ON' : 'OFF'}
+            {settings.confettiEnabled ? 'On' : 'Off'}
           </button>
         </div>
       </div>
 
       {/* Data Management */}
-      <div className="p-4 sm:p-5 rounded-lg bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-3">
-        <h3 className="font-serif tracking-widest uppercase text-xs font-bold text-[#70685E] dark:text-[#8C8479]">
-          Records &amp; Local Storage
+      <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Data &amp; Storage
         </h3>
 
         <div className="grid grid-cols-2 gap-2.5 pt-1">
           <button
+            type="button"
             onClick={handleExportData}
-            className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] hover:border-[#8B5E3C] dark:hover:border-[#D4A373] text-[#1F1D1A] dark:text-[#EDE8E1] font-mono text-xs tracking-wider uppercase transition-colors"
+            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export JSON</span>
           </button>
 
           <button
+            type="button"
             onClick={() => {
-              if (window.confirm('Reset all local ledger records and start fresh?')) {
+              if (window.confirm('Reset all local OnDeck data and start fresh?')) {
                 clearAllLocalData();
               }
             }}
-            className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-md border border-[#9E2A2B]/40 dark:border-[#C94A4B]/40 bg-[#F7F5F0] dark:bg-[#151413] hover:bg-[#9E2A2B] hover:text-[#FFFDF9] text-[#9E2A2B] dark:text-[#C94A4B] font-mono text-xs tracking-wider uppercase transition-colors"
+            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-600 hover:text-white hover:border-rose-600 text-rose-600 dark:text-rose-400 text-xs font-semibold transition-colors"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>Clear Local Data</span>

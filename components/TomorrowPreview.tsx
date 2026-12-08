@@ -13,6 +13,7 @@ import {
   Save,
   Plus,
   Palette,
+  Calendar,
 } from 'lucide-react';
 import { useTaskContext } from '@/context/TaskContext';
 import { DailyTask, TaskColor } from '@/lib/types';
@@ -27,7 +28,6 @@ export const TomorrowPreview: React.FC = () => {
     updateDailyTaskTitle,
     updateDailyTaskNotes,
     updateDailyTaskColor,
-    getTaskBountyValue,
   } = useTaskContext();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -63,7 +63,7 @@ export const TomorrowPreview: React.FC = () => {
 
   const handleStartEditTitle = (task: DailyTask) => {
     setEditingTitleId(task.id);
-    setEditTitleValue(task.title);
+    setEditTitleValue(task.title.replace(/^[💰🎁]\s*/, ''));
   };
 
   const handleSaveTitle = (id: string) => {
@@ -100,43 +100,48 @@ export const TomorrowPreview: React.FC = () => {
   };
 
   return (
-    <div className="rounded-lg bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] shadow-[0_1px_3px_rgba(0,0,0,0.02)] overflow-hidden transition-all">
+    <div className="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden transition-all">
       {/* Collapsible Header */}
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F7F5F0]/60 dark:hover:bg-[#151413]/40 transition-colors"
+        className="w-full p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
       >
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <h3 className="font-serif tracking-tight font-bold text-sm sm:text-base text-[#1F1D1A] dark:text-[#EDE8E1]">
-              Tomorrow&apos;s Leads
-            </h3>
-            <span className="font-mono text-xs tracking-wider px-2 py-0.5 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#8B5E3C] dark:text-[#D4A373] font-semibold">
-              {tomorrowTasks.length}
-            </span>
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+            <Calendar className="w-4 h-4" />
           </div>
-          <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-0.5">
-            DECAY PAUSED UNTIL POSTED TO TODAY&apos;S BOARD
-          </p>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <h3 className="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
+                Tomorrow
+              </h3>
+              <span className="text-xs font-semibold tabular-nums px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                {tomorrowTasks.length}
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Tasks queued for tomorrow
+            </p>
+          </div>
         </div>
 
-        <div className="flex items-center gap-1.5 font-mono text-xs tracking-wider uppercase text-[#70685E] dark:text-[#8C8479]">
-          <span className="hidden sm:inline">{isOpen ? 'Hide' : 'Inspect'}</span>
+        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">
+          <span className="hidden sm:inline">{isOpen ? 'Hide' : 'Show'}</span>
           {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </div>
       </button>
 
       {/* Collapsible Body */}
       {isOpen && (
-        <div className="p-3.5 pt-2.5 border-t border-[#E2DDD5] dark:border-[#2E2A26] animate-fade-in space-y-2">
+        <div className="p-3.5 pt-2.5 border-t border-slate-100 dark:border-slate-800 animate-fade-in space-y-2">
           {tomorrowTasks.length === 0 ? (
-            <div className="text-center py-6 px-4 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0]/50 dark:bg-[#151413]/50">
-              <p className="font-serif tracking-tight font-bold text-sm text-[#1F1D1A] dark:text-[#EDE8E1]">
-                No Leads Logged for Tomorrow
+            <div className="text-center py-6 px-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40">
+              <p className="font-semibold text-sm text-slate-700 dark:text-slate-200">
+                Nothing scheduled for tomorrow
               </p>
-              <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-1">
-                Select &ldquo;Tomorrow&rdquo; in the input bar above to stage upcoming targets.
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Switch the input above to &ldquo;Tomorrow&rdquo; to plan ahead.
               </p>
             </div>
           ) : (
@@ -149,12 +154,12 @@ export const TomorrowPreview: React.FC = () => {
                 const taskColorKey = task.color || 'default';
                 const accent = COLOR_ACCENTS[taskColorKey] || COLOR_ACCENTS.default;
                 const isMoving = movingTaskId === task.id;
-                const bountyVal = getTaskBountyValue(task);
+                const displayTitle = task.title.replace(/^[💰🎁]\s*/, '');
 
                 return (
                   <div
                     key={task.id}
-                    className={`rounded-lg border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.02)] transition-all ${accent.borderLeft}`}
+                    className={`rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-3 transition-all ${accent.borderLeft}`}
                   >
                     {/* Item Row */}
                     <div className="flex items-center justify-between gap-2.5">
@@ -170,43 +175,38 @@ export const TomorrowPreview: React.FC = () => {
                                 if (e.key === 'Enter') handleSaveTitle(task.id);
                                 if (e.key === 'Escape') setEditingTitleId(null);
                               }}
-                              className="w-full bg-[#F7F5F0] dark:bg-[#151413] border border-[#8B5E3C] dark:border-[#D4A373] rounded px-2.5 py-1 text-sm font-medium text-[#1F1D1A] dark:text-[#EDE8E1] focus:outline-none"
+                              className="w-full bg-white dark:bg-slate-900 border border-emerald-500 rounded-lg px-2.5 py-1 text-sm font-medium text-slate-900 dark:text-white focus:outline-none"
                             />
                             <button
                               type="button"
                               onClick={() => handleSaveTitle(task.id)}
-                              className="p-1 text-[#8B5E3C] dark:text-[#D4A373]"
+                              className="p-1 text-emerald-600 dark:text-emerald-400"
+                              title="Save"
                             >
                               <CheckCheck className="w-4 h-4" />
                             </button>
                             <button
                               type="button"
                               onClick={() => setEditingTitleId(null)}
-                              className="p-1 text-[#70685E] dark:text-[#8C8479]"
+                              className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                              title="Cancel"
                             >
                               <X className="w-4 h-4" />
                             </button>
                           </div>
                         ) : (
-                          <div className="flex items-baseline gap-2 flex-wrap">
-                            <span className="font-medium text-sm sm:text-base text-[#1F1D1A] dark:text-[#EDE8E1] break-words">
-                              {task.title}
-                            </span>
-
-                            <span
-                              className="font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] shrink-0"
-                              title="Paused until moved to Today's Most Wanted"
-                            >
-                              ${bountyVal}
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-medium text-sm text-slate-800 dark:text-slate-100 break-words">
+                              {displayTitle}
                             </span>
 
                             {hasNotes && !isExpanded && (
                               <button
                                 type="button"
                                 onClick={() => toggleTaskExpand(task.id)}
-                                className="inline-flex items-center gap-1 font-mono text-[10px] tracking-wider uppercase px-1.5 py-0.5 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#70685E] dark:text-[#8C8479]"
+                                className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400"
                               >
-                                <FileText className="w-2.5 h-2.5" />
+                                <FileText className="w-3 h-3" />
                                 <span>Notes</span>
                               </button>
                             )}
@@ -219,13 +219,13 @@ export const TomorrowPreview: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => toggleTaskExpand(task.id)}
-                          className="p-1 rounded text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] transition-colors"
+                          className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
                           title={isExpanded ? 'Collapse notes' : 'View notes & color'}
                         >
                           {isExpanded ? (
-                            <ChevronUp className="w-3.5 h-3.5" />
+                            <ChevronUp className="w-4 h-4" />
                           ) : (
-                            <ChevronDown className="w-3.5 h-3.5" />
+                            <ChevronDown className="w-4 h-4" />
                           )}
                         </button>
 
@@ -233,17 +233,17 @@ export const TomorrowPreview: React.FC = () => {
                           type="button"
                           onClick={() => handleMoveToToday(task.id)}
                           disabled={isMoving}
-                          className="inline-flex items-center gap-1 font-mono text-xs tracking-wider uppercase px-2 py-1 bg-[#F7F5F0] dark:bg-[#151413] text-[#1F1D1A] dark:text-[#EDE8E1] hover:border-[#8B5E3C] dark:hover:border-[#D4A373] rounded border border-[#E2DDD5] dark:border-[#2E2A26] transition-colors"
-                          title="Post to Most Wanted immediately"
+                          className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-300 dark:hover:border-emerald-700 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors"
+                          title="Move to Today's list"
                         >
-                          <ArrowUpRight className="w-3 h-3 text-[#8B5E3C] dark:text-[#D4A373]" />
-                          <span>{isMoving ? 'Posting...' : 'Post Now'}</span>
+                          <span>{isMoving ? 'Moving...' : 'Move to Today'}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 text-emerald-500" />
                         </button>
 
                         <button
                           type="button"
                           onClick={() => handleStartEditTitle(task)}
-                          className="p-1 text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] rounded transition-colors"
+                          className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg transition-colors"
                           title="Edit task title"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
@@ -252,8 +252,8 @@ export const TomorrowPreview: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => deleteDailyTask(task.id)}
-                          className="p-1 text-[#70685E] dark:text-[#8C8479] hover:text-[#9E2A2B] dark:hover:text-[#C94A4B] rounded transition-colors"
-                          title="Delete tomorrow's task"
+                          className="p-1 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg transition-colors"
+                          title="Delete task"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -262,13 +262,13 @@ export const TomorrowPreview: React.FC = () => {
 
                     {/* Expandable Notes & Color Drawer */}
                     {isExpanded && (
-                      <div className="mt-3 pt-2.5 border-t border-[#E2DDD5] dark:border-[#2E2A26] animate-fade-in space-y-2.5">
+                      <div className="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 animate-fade-in space-y-2.5">
                         {isEditingNotes ? (
                           <div className="space-y-2.5">
                             <div className="flex items-center justify-between">
-                              <span className="font-mono text-xs tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] flex items-center gap-1">
-                                <Palette className="w-3 h-3" />
-                                <span>Category Border:</span>
+                              <span className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                                <Palette className="w-3.5 h-3.5" />
+                                <span>Color Tag</span>
                               </span>
                               <div className="flex items-center gap-1.5">
                                 {TASK_COLOR_PALETTE.map((p) => (
@@ -277,10 +277,10 @@ export const TomorrowPreview: React.FC = () => {
                                     type="button"
                                     onClick={() => setEditColorValue(p.id)}
                                     title={p.name}
-                                    className={`w-3.5 h-3.5 rounded-sm transition-transform ${p.bgClass} ${
+                                    className={`w-4 h-4 rounded-full transition-transform ${p.bgClass} ${
                                       editColorValue === p.id
-                                        ? 'ring-1 ring-[#1F1D1A] dark:ring-[#EDE8E1] ring-offset-1 ring-offset-[#FFFDF9] dark:ring-offset-[#1E1C1A] scale-110'
-                                        : 'opacity-70 hover:opacity-100'
+                                        ? 'ring-2 ring-slate-900 dark:ring-white ring-offset-2 ring-offset-white dark:ring-offset-slate-900 scale-110'
+                                        : 'opacity-75 hover:opacity-100'
                                     }`}
                                   />
                                 ))}
@@ -292,22 +292,22 @@ export const TomorrowPreview: React.FC = () => {
                               value={editNotesValue}
                               onChange={(e) => setEditNotesValue(e.target.value)}
                               rows={3}
-                              placeholder="Add ledger notes or checklist items..."
-                              className="w-full bg-[#F2EFE9]/40 dark:bg-[#181615]/50 p-2.5 rounded text-xs font-mono border border-[#E2DDD5] dark:border-[#2E2A26] text-[#1F1D1A] dark:text-[#EDE8E1] focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#D4A373] leading-relaxed resize-y"
+                              placeholder="Add notes or details..."
+                              className="w-full bg-white dark:bg-slate-900 p-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 leading-relaxed resize-y"
                             />
 
                             <div className="flex items-center justify-end gap-2">
                               <button
                                 type="button"
                                 onClick={() => setEditingNotesId(null)}
-                                className="px-2.5 py-1 font-mono text-xs uppercase tracking-wider rounded border border-[#E2DDD5] dark:border-[#2E2A26] text-[#70685E] dark:text-[#8C8479]"
+                                className="px-3 py-1 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
                               >
                                 Cancel
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleSaveNotes(task.id)}
-                                className="bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 text-xs font-medium uppercase tracking-wider px-3 py-1 rounded-md flex items-center gap-1"
+                                className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1 rounded-lg flex items-center gap-1"
                               >
                                 <Save className="w-3 h-3" />
                                 <span>Save</span>
@@ -319,7 +319,7 @@ export const TomorrowPreview: React.FC = () => {
                             {hasNotes ? (
                               <div
                                 onClick={() => handleStartEditNotes(task)}
-                                className="cursor-pointer bg-[#F2EFE9]/40 dark:bg-[#181615]/50 p-2.5 rounded text-xs font-mono text-[#1F1D1A] dark:text-[#EDE8E1] border border-transparent hover:border-[#E2DDD5] dark:hover:border-[#2E2A26] transition-all"
+                                className="cursor-pointer bg-white dark:bg-slate-900 p-2.5 rounded-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all"
                                 title="Click to edit notes"
                               >
                                 <div className="whitespace-pre-wrap leading-relaxed">
@@ -330,10 +330,10 @@ export const TomorrowPreview: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => handleStartEditNotes(task)}
-                                className="w-full bg-[#F2EFE9]/40 dark:bg-[#181615]/50 p-2.5 rounded text-xs font-mono tracking-wider text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] border border-[#E2DDD5] dark:border-[#2E2A26] transition-colors flex items-center justify-center gap-1.5"
+                                className="w-full bg-white dark:bg-slate-900 p-2.5 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 border border-dashed border-slate-200 dark:border-slate-700 transition-colors flex items-center justify-center gap-1.5"
                               >
-                                <Plus className="w-3 h-3" />
-                                <span>Add notes or category color</span>
+                                <Plus className="w-3.5 h-3.5" />
+                                <span>Add notes or color tag</span>
                               </button>
                             )}
                           </div>

@@ -22,68 +22,11 @@ import {
   X,
   Trash2,
   RotateCcw,
+  CheckCircle2,
+  Moon,
+  Sparkles,
+  CalendarClock,
 } from 'lucide-react';
-
-export const WeeklyBountyLedgerCard: React.FC = () => {
-  const {
-    currentWeekBountyPool,
-    todayBountyEarned,
-    currentWeekRangeLabel,
-    isSundayPoolReset,
-    setActiveTab,
-  } = useTaskContext();
-
-  return (
-    <div className="p-4 rounded-lg border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-      <div className="flex items-start justify-between gap-3 flex-wrap">
-        <div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-serif tracking-widest uppercase text-xs font-bold text-[#70685E] dark:text-[#8C8479]">
-              Weekly Bounty Ledger
-            </span>
-            <span className="font-mono text-xs tracking-wider px-2 py-0.5 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#70685E] dark:text-[#8C8479]">
-              {currentWeekRangeLabel}
-            </span>
-          </div>
-          <div className="flex items-baseline gap-2.5 mt-1.5">
-            <span className="font-mono text-2xl sm:text-3xl font-bold tracking-wider text-[#8B5E3C] dark:text-[#D4A373]">
-              ${currentWeekBountyPool.toLocaleString()}
-            </span>
-            {todayBountyEarned > 0 && (
-              <span className="font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] px-2 py-0.5 rounded">
-                +${todayBountyEarned} TODAY
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="flex flex-col items-start sm:items-end justify-between gap-1">
-          <button
-            type="button"
-            onClick={() => setActiveTab('history')}
-            className="font-mono text-xs tracking-wider uppercase font-semibold text-[#8B5E3C] dark:text-[#D4A373] hover:underline"
-          >
-            Inspect Ledger &rarr;
-          </button>
-          <span className="font-mono text-[11px] tracking-wider text-[#70685E] dark:text-[#8C8479]">
-            {isSundayPoolReset
-              ? 'SUNDAY EOD REACHED — LEDGER RESET'
-              : 'RESETS EOD SUNDAY'}
-          </span>
-        </div>
-      </div>
-
-      <div className="mt-3 pt-2.5 border-t border-[#E2DDD5] dark:border-[#2E2A26] flex items-center justify-between gap-2 flex-wrap font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479]">
-        <span>
-          MOST WANTED: <strong className="text-[#1F1D1A] dark:text-[#EDE8E1]">$100</strong> (-$1/HR, MIN $20)
-        </span>
-        <span>
-          BOUNTIES: <strong className="text-[#1F1D1A] dark:text-[#EDE8E1]">$10</strong> FIXED
-        </span>
-      </div>
-    </div>
-  );
-};
 
 export const DailyTaskList: React.FC = () => {
   const {
@@ -151,22 +94,25 @@ export const DailyTaskList: React.FC = () => {
 
   return (
     <div className="space-y-4">
-
       {/* Rollover Alert Banner */}
       {rolloverReport && rolloverReport.migratedCount > 0 && (
-        <div className="flex items-center justify-between gap-2 p-3.5 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] border-l-[3px] border-l-[#8B5E3C] dark:border-l-[#D4A373] rounded-lg animate-fade-in">
-          <div>
-            <p className="font-serif tracking-tight font-bold text-sm text-[#1F1D1A] dark:text-[#EDE8E1]">
-              Unresolved Notices Carried Forward
-            </p>
-            <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-0.5">
-              {rolloverReport.migratedCount} uncaptured{' '}
-              {rolloverReport.migratedCount === 1 ? 'target' : 'targets'} from yesterday returned to today&apos;s board.
-            </p>
+        <div className="flex items-center justify-between gap-3 p-3.5 bg-sky-50/90 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 rounded-2xl animate-fade-in">
+          <div className="flex items-start gap-2.5">
+            <CalendarClock className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-semibold text-sm text-slate-900 dark:text-white">
+                Tasks Rolled Over
+              </p>
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                {rolloverReport.migratedCount} incomplete{' '}
+                {rolloverReport.migratedCount === 1 ? 'task' : 'tasks'} from yesterday moved to today&apos;s list.
+              </p>
+            </div>
           </div>
           <button
+            type="button"
             onClick={dismissRolloverReport}
-            className="p-1 text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] transition-colors"
+            className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg transition-colors"
             aria-label="Dismiss banner"
           >
             <X className="w-4 h-4" />
@@ -176,64 +122,77 @@ export const DailyTaskList: React.FC = () => {
 
       {/* Day Completed Banner (Triggered when user ends day) */}
       {isDayEnded && (
-        <div className="p-4 rounded-lg bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] text-center animate-fade-in space-y-2.5">
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xs text-center animate-fade-in space-y-2.5">
+          <div className="w-9 h-9 mx-auto rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <Moon className="w-4 h-4" />
+          </div>
           <div>
-            <h3 className="font-serif tracking-tight font-bold text-base text-[#1F1D1A] dark:text-[#EDE8E1]">
-              Ledger Closed for the Evening
+            <h3 className="font-semibold text-base text-slate-900 dark:text-white">
+              Done for Today
             </h3>
-            <p className="text-xs text-[#70685E] dark:text-[#8C8479] mt-1 max-w-sm mx-auto">
-              Active hunting is paused for today. Automatic Bounty postings resume at dawn.
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
+              Auto-pulling from On Deck is paused until tomorrow.
             </p>
           </div>
           <button
             type="button"
             onClick={resumeDay}
-            className="inline-flex items-center gap-1.5 font-mono text-xs tracking-wider uppercase font-semibold px-3 py-1.5 rounded-md bg-[#F7F5F0] dark:bg-[#151413] text-[#1F1D1A] dark:text-[#EDE8E1] border border-[#E2DDD5] dark:border-[#2E2A26] hover:border-[#8B5E3C] dark:hover:border-[#D4A373] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
           >
-            <RotateCcw className="w-3 h-3 text-[#8B5E3C] dark:text-[#D4A373]" />
-            <span>Reopen Ledger</span>
+            <RotateCcw className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>Resume Day</span>
           </button>
         </div>
       )}
 
       {/* Done for the Day Banner */}
       {!isDayEnded && isTodayAllCompleted && poolTasks.length === 0 && (
-        <div className="p-4 rounded-lg bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] text-center animate-fade-in">
-          <h3 className="font-serif tracking-tight font-bold text-base text-[#1F1D1A] dark:text-[#EDE8E1]">
-            All Notices Resolved
+        <div className="p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/50 text-center animate-fade-in">
+          <div className="w-9 h-9 mx-auto mb-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <Sparkles className="w-4 h-4" />
+          </div>
+          <h3 className="font-semibold text-base text-slate-900 dark:text-white">
+            All Caught Up!
           </h3>
-          <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-1 max-w-sm mx-auto">
-            Every Most Wanted target and Bounty on the board has been claimed.
+          <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 max-w-sm mx-auto">
+            You completed every task on today&apos;s list.
           </p>
         </div>
       )}
 
       {/* Section Header Row with Actions */}
-      <div className="flex items-center justify-between pt-2 border-b border-[#E2DDD5] dark:border-[#2E2A26] pb-2">
-        <h2 className="font-serif tracking-widest uppercase text-xs font-bold text-[#70685E] dark:text-[#8C8479]">
-          Most Wanted — Dead or Alive {todaysTasks.length > 0 ? `(${todaysTasks.length})` : ''}
-        </h2>
-
+      <div className="flex items-center justify-between pt-1">
         <div className="flex items-center gap-2">
-          {/* End Day Button */}
+          <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+            Today&apos;s Tasks
+          </h2>
+          {todaysTasks.length > 0 && (
+            <span className="text-xs font-semibold tabular-nums px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              {todaysTasks.length}
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          {/* End Day / Resume Day Button */}
           {!isDayEnded ? (
             <button
               type="button"
               onClick={() => setShowEndDayConfirm(true)}
-              className="font-mono text-xs tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] px-2 py-1 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] transition-colors"
-              aria-label="Hang Up Spurs"
-              title="Close today's ledger and pause new Bounties"
+              className="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-2.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              aria-label="End day"
+              title="Wrap up today and pause On Deck auto-pulls"
             >
-              Close Day
+              End Day
             </button>
           ) : (
             <button
               type="button"
               onClick={resumeDay}
-              className="font-mono text-xs tracking-wider uppercase text-[#8B5E3C] dark:text-[#D4A373] hover:opacity-80 px-2 py-1 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] transition-colors"
-              aria-label="Back in the Saddle"
+              className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 px-2.5 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/50 transition-colors"
+              aria-label="Resume day"
             >
-              Reopen Day
+              Resume Day
             </button>
           )}
 
@@ -242,10 +201,10 @@ export const DailyTaskList: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowClearConfirm(true)}
-              className="inline-flex items-center gap-1 font-mono text-xs tracking-wider uppercase text-[#9E2A2B] dark:text-[#C94A4B] hover:opacity-80 px-2 py-1 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] transition-colors"
-              aria-label="Clear all notices from Most Wanted"
+              className="inline-flex items-center gap-1 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 px-2.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 transition-colors"
+              aria-label="Clear all tasks from Today"
             >
-              <Trash2 className="w-3 h-3" />
+              <Trash2 className="w-3.5 h-3.5" />
               <span>Clear</span>
             </button>
           )}
@@ -254,14 +213,14 @@ export const DailyTaskList: React.FC = () => {
 
       {/* End Day Confirmation Modal */}
       {showEndDayConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#151413]/70 backdrop-blur-xs animate-fade-in">
-          <div className="relative w-full max-w-sm bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] rounded-lg p-5 shadow-lg text-center space-y-4 animate-scale-up">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-fade-in">
+          <div className="relative w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl text-center space-y-4 animate-scale-up">
             <div className="space-y-1.5">
-              <h3 className="font-serif tracking-tight font-bold text-base text-[#1F1D1A] dark:text-[#EDE8E1]">
-                Close the Ledger for Tonight?
+              <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                Wrap Up for Today?
               </h3>
-              <p className="text-xs text-[#70685E] dark:text-[#8C8479] leading-relaxed">
-                This will conclude today&apos;s active hunt and pause automatic Bounty postings until dawn.
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                This pauses automatic pulls from On Deck for the rest of today. Incomplete tasks will roll over tomorrow.
               </p>
             </div>
             <div className="flex items-center gap-2 pt-1">
@@ -269,7 +228,7 @@ export const DailyTaskList: React.FC = () => {
                 type="button"
                 onClick={() => setShowEndDayConfirm(false)}
                 disabled={isEndingDay}
-                className="flex-1 py-2 font-mono text-xs uppercase tracking-wider rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] transition-colors"
+                className="flex-1 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
               >
                 Cancel
               </button>
@@ -277,9 +236,9 @@ export const DailyTaskList: React.FC = () => {
                 type="button"
                 onClick={handleConfirmEndDay}
                 disabled={isEndingDay}
-                className="flex-1 bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 text-xs font-medium uppercase tracking-wider px-3.5 py-2 rounded-md transition-opacity"
+                className="flex-1 bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition-opacity"
               >
-                {isEndingDay ? 'Closing...' : 'Close Ledger'}
+                {isEndingDay ? 'Wrapping up...' : 'End Day'}
               </button>
             </div>
           </div>
@@ -288,14 +247,14 @@ export const DailyTaskList: React.FC = () => {
 
       {/* Clear Confirmation Modal */}
       {showClearConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#151413]/70 backdrop-blur-xs animate-fade-in">
-          <div className="relative w-full max-w-sm bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] rounded-lg p-5 shadow-lg text-center space-y-4 animate-scale-up">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-fade-in">
+          <div className="relative w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl text-center space-y-4 animate-scale-up">
             <div className="space-y-1.5">
-              <h3 className="font-serif tracking-tight font-bold text-base text-[#1F1D1A] dark:text-[#EDE8E1]">
-                Clear the Most Wanted Board?
+              <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                Clear Today&apos;s Tasks?
               </h3>
-              <p className="text-xs text-[#70685E] dark:text-[#8C8479] leading-relaxed">
-                Are you sure you want to remove all notices from today&apos;s Most Wanted list? This action cannot be undone.
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                Are you sure you want to remove all tasks from today&apos;s list? This action cannot be undone.
               </p>
             </div>
             <div className="flex items-center gap-2 pt-1">
@@ -303,7 +262,7 @@ export const DailyTaskList: React.FC = () => {
                 type="button"
                 onClick={() => setShowClearConfirm(false)}
                 disabled={isClearing}
-                className="flex-1 py-2 font-mono text-xs uppercase tracking-wider rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] transition-colors"
+                className="flex-1 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
               >
                 Cancel
               </button>
@@ -311,9 +270,9 @@ export const DailyTaskList: React.FC = () => {
                 type="button"
                 onClick={handleConfirmClear}
                 disabled={isClearing}
-                className="flex-1 py-2 text-xs font-medium uppercase tracking-wider rounded-md bg-[#9E2A2B] dark:bg-[#C94A4B] text-[#FFFDF9] hover:opacity-90 transition-opacity"
+                className="flex-1 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition-colors"
               >
-                {isClearing ? 'Clearing...' : 'Confirm Clear'}
+                {isClearing ? 'Clearing...' : 'Clear All'}
               </button>
             </div>
           </div>
@@ -322,12 +281,15 @@ export const DailyTaskList: React.FC = () => {
 
       {/* Empty State */}
       {todaysTasks.length === 0 ? (
-        <div className="text-center py-10 px-4 rounded-lg border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <h3 className="font-serif tracking-tight font-bold text-[#1F1D1A] dark:text-[#EDE8E1] text-base">
-            No Active Notices on the Board
+        <div className="text-center py-10 px-4 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40">
+          <div className="w-10 h-10 mx-auto mb-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <CheckCircle2 className="w-5 h-5" />
+          </div>
+          <h3 className="font-semibold text-slate-800 dark:text-slate-100 text-base">
+            Your list is clear
           </h3>
-          <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-1 max-w-xs mx-auto">
-            Post a Most Wanted target above to begin recording today&apos;s ledger.
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto">
+            Add a task above to plan your day, or pull one from On Deck.
           </p>
         </div>
       ) : (
@@ -341,7 +303,7 @@ export const DailyTaskList: React.FC = () => {
             items={todaysTasks.map((t) => t.id)}
             strategy={verticalListSortingStrategy}
           >
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {todaysTasks.map((task) => (
                 <TaskItem key={task.id} task={task} />
               ))}

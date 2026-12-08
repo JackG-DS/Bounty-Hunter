@@ -211,7 +211,7 @@ export const TaskProvider: React.FC<{ children: React.ReactNode }> = ({ children
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#8B5E3C', '#D4A373', '#9E2A2B', '#C94A4B', '#1F1D1A'],
+        colors: ['#10b981', '#14b8a6', '#6366f1', '#38bdf8', '#f59e0b'],
       });
       setTimeout(() => {
         confetti({
