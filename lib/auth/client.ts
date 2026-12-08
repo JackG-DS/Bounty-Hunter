@@ -1,8 +1,16 @@
 'use client';
 
-import { createAuthClient } from '@neondatabase/auth/next';
+import { createAuthClient } from '@neondatabase/auth';
+import { BetterAuthReactAdapter } from '@neondatabase/auth/react/adapters';
 
-export const authClient = createAuthClient();
+const clientBaseUrl =
+  typeof window !== 'undefined' && window.location?.origin && window.location.origin !== 'null'
+    ? window.location.origin
+    : '';
+
+export const authClient = createAuthClient(clientBaseUrl, {
+  adapter: BetterAuthReactAdapter(),
+});
 
 export interface NeonAuthUser {
   id: string;
@@ -65,7 +73,7 @@ export async function signUpWithEmail(
   name?: string
 ): Promise<{ user: NeonAuthUser | null; session: NeonAuthSession | null; error: Error | null }> {
   try {
-    const displayName = (name || email.split('@')[0] || 'Bounty Hunter').trim();
+    const displayName = (name || email.split('@')[0] || 'OnDeck User').trim();
     const res = await authClient.signUp.email({
       email: email.trim(),
       password,

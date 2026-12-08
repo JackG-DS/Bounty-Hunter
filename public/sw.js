@@ -1,5 +1,5 @@
-// Bounty Hunter PWA Service Worker
-const CACHE_NAME = 'bounty-hunter-cache-v1';
+// OnDeck PWA Service Worker
+const CACHE_NAME = 'ondeck-cache-v2';
 const PRECACHE_ASSETS = [
   '/',
   '/manifest.json',
@@ -33,8 +33,18 @@ self.addEventListener('activate', (event) => {
 
 // Fetch Event - Stale-while-revalidate or Network-first strategy
 self.addEventListener('fetch', (event) => {
+  // Skip caching in local dev so Next.js dev chunks are never served stale
+  if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1') {
+    return;
+  }
+
   // Only handle GET requests and skip API / non-http calls
   if (event.request.method !== 'GET' || !event.request.url.startsWith('http')) {
+    return;
+  }
+
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.pathname.startsWith('/api/')) {
     return;
   }
 
