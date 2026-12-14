@@ -21,7 +21,7 @@ export const SyncErrorBanner: React.FC = () => {
             Cloud Sync Disconnected
           </p>
           <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-0.5 leading-relaxed">
-            {syncErrorMessage || 'Database unreachable. Operating on local ledger storage.'}
+            {syncErrorMessage || 'Database unreachable. Operating on local storage.'}
           </p>
           {authUser.isAuthenticated && (
             <button

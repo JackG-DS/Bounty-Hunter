@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 import { Header } from '@/components/Header';
-import { DailyTaskList, WeeklyBountyLedgerCard } from '@/components/DailyTaskList';
+import { DailyTaskList } from '@/components/DailyTaskList';
 import { TaskInput } from '@/components/TaskInput';
 import { PoolManager } from '@/components/PoolManager';
 import { RecurringManager } from '@/components/RecurringManager';
@@ -48,13 +48,12 @@ export default function Home() {
         {/* PWA Install Notification */}
         <PWAInstallBanner />
 
-        {/* Tab 1: Today's Ledger */}
+        {/* Tab 1: Today's Tasks */}
         {activeTab === 'today' && (
           <div className="space-y-6 animate-fade-in">
             <TaskInput />
             <DailyTaskList />
             <TomorrowPreview />
-            <WeeklyBountyLedgerCard />
           </div>
         )}
 

@@ -142,7 +142,7 @@ create table if not exists public.user_settings (
           Settings &amp; Cloud Sync
         </h2>
         <p className="text-xs sm:text-sm text-[#70685E] dark:text-[#8C8479] mt-0.5">
-          Manage Neon Serverless Postgres sync, authentication credentials, and ledger preferences.
+          Manage Neon Serverless Postgres sync, authentication credentials, and app preferences.
         </p>
       </div>
 
@@ -283,7 +283,7 @@ create table if not exists public.user_settings (
       {/* App Preferences */}
       <div className="p-4 sm:p-5 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-1">
         <h3 className="font-mono tracking-widest uppercase text-xs font-semibold text-[#70685E] dark:text-[#8C8479] pb-2">
-          Ledger Preferences &amp; Rollover
+          Preferences &amp; Daily Rollover
         </h3>
 
         {/* Daily Reset Time Picker */}
@@ -311,7 +311,7 @@ create table if not exists public.user_settings (
               Audible Chimes
             </p>
             <p className="font-mono text-[11px] tracking-wider text-[#70685E] dark:text-[#8C8479] mt-0.5">
-              Subtle audio tone when claiming a task bounty
+              Subtle audio tone when completing a task
             </p>
           </div>
           <button
@@ -354,7 +354,7 @@ create table if not exists public.user_settings (
       {/* Data Management */}
       <div className="p-4 sm:p-5 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-3">
         <h3 className="font-mono tracking-widest uppercase text-xs font-semibold text-[#70685E] dark:text-[#8C8479]">
-          Records &amp; Local Storage
+          Backup &amp; Local Storage
         </h3>
 
         <div className="grid grid-cols-2 gap-2.5 pt-1">
@@ -370,7 +370,7 @@ create table if not exists public.user_settings (
           <button
             type="button"
             onClick={() => {
-              if (window.confirm('Reset all local ledger records and start fresh?')) {
+              if (window.confirm('Reset all local task data and start fresh?')) {
                 clearAllLocalData();
               }
             }}

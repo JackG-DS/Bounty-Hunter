@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { RefreshCw, Moon, Sun, Laptop, User, BookOpen } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { RefreshCw, Moon, Sun, Laptop, User, Flame } from 'lucide-react';
 import { useTaskContext } from '@/context/TaskContext';
 import { formatReadableDate } from '@/lib/storage';
 
@@ -17,9 +17,13 @@ export const Header: React.FC = () => {
     todaysCompletionPercentage,
     setActiveTab,
     authUser,
-    currentWeekBountyPool,
-    currentWeekRangeLabel,
   } = useTaskContext();
+
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const completedCount = todaysTasks.filter((t) => t.completed).length;
   const totalCount = todaysTasks.length;
@@ -31,34 +35,37 @@ export const Header: React.FC = () => {
   };
 
   const getThemeIcon = () => {
+    if (!mounted) return <Sun className="w-4 h-4 text-[#8B5E3C]" />;
     if (settings.theme === 'light') return <Sun className="w-4 h-4 text-[#8B5E3C]" />;
     if (settings.theme === 'dark') return <Moon className="w-4 h-4 text-[#D4A373]" />;
     return <Laptop className="w-4 h-4 text-[#70685E] dark:text-[#8C8479]" />;
   };
 
+  const displayStreak = mounted ? streakCount : 1;
+
   return (
     <header className="sticky top-0 z-30 bg-[#F7F5F0] dark:bg-[#151413] border-b border-[#E2DDD5] dark:border-[#2E2A26] transition-colors">
       <div className="max-w-xl mx-auto px-4 pt-3.5 pb-3 space-y-2.5">
         {/* Top Masthead Row */}
-        <div className="flex items-start justify-between gap-2">
-          {/* Masthead Title & Date */}
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-[#1F1D1A] dark:text-[#EDE8E1] shrink-0" />
-              <h1 className="font-serif tracking-tight font-bold text-[26px] text-[#1F1D1A] dark:text-[#EDE8E1] leading-none">
+        <div className="flex items-center justify-between gap-2">
+          {/* Custom App Icon, Title & Date */}
+          <div className="flex items-center gap-2.5 min-w-0">
+            <img
+              src="/icons/icon-192.png"
+              alt="OnDeck"
+              className="w-9 h-9 rounded-full border border-[#E2DDD5] dark:border-[#2E2A26] shrink-0"
+            />
+            <div className="min-w-0">
+              <h1 className="font-serif tracking-tight font-bold text-[24px] sm:text-[26px] text-[#1F1D1A] dark:text-[#EDE8E1] leading-none">
                 OnDeck
               </h1>
-              <span className="h-4 w-px bg-[#E2DDD5] dark:bg-[#2E2A26] shrink-0" />
-              <span className="font-mono text-[11px] uppercase tracking-widest text-[#70685E] dark:text-[#8C8479] leading-none">
-                LEDGER
-              </span>
+              <p className="font-mono text-[11px] tracking-wider text-[#70685E] dark:text-[#8C8479] mt-1 uppercase whitespace-nowrap">
+                {mounted ? formatReadableDate(settings.lastActiveDate) : '\u00A0'}
+              </p>
             </div>
-            <p className="font-mono text-[11px] tracking-wider text-[#70685E] dark:text-[#8C8479] mt-1.5 uppercase whitespace-nowrap">
-              {formatReadableDate(settings.lastActiveDate)} &middot; STREAK {streakCount}D
-            </p>
           </div>
 
-          {/* Right Controls & Running Total Ledger Badge */}
+          {/* Right Controls & Streak Pill */}
           <div className="flex items-center gap-1.5 shrink-0">
             {authUser.isAuthenticated && (
               <button
@@ -72,15 +79,17 @@ export const Header: React.FC = () => {
               </button>
             )}
 
-            {/* Running Total Ledger Badge */}
+            {/* Editorial Streak Pill */}
             <button
               type="button"
               onClick={() => setActiveTab('history')}
               className="h-10 px-2.5 sm:px-3 rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] hover:border-[#8B5E3C] dark:hover:border-[#D4A373] transition-colors flex items-center gap-1.5 whitespace-nowrap"
-              title={`Weekly Bounty Pool (${currentWeekRangeLabel}): $${currentWeekBountyPool.toLocaleString()} — Resets End of Day Sunday`}
+              title={`Current streak: ${displayStreak} day${displayStreak === 1 ? '' : 's'}`}
+              aria-label={`Current streak: ${displayStreak} days`}
             >
-              <span className="font-mono text-[11px] tracking-wider uppercase text-[#8B5E3C] dark:text-[#D4A373] font-semibold">
-                BOUNTY ${currentWeekBountyPool.toLocaleString()}
+              <Flame className="w-3.5 h-3.5 text-[#8B5E3C] dark:text-[#D4A373] shrink-0" />
+              <span className="font-mono text-xs tracking-wider text-[#1F1D1A] dark:text-[#EDE8E1] font-semibold">
+                {displayStreak}d
               </span>
             </button>
 
@@ -96,8 +105,8 @@ export const Header: React.FC = () => {
                   ? 'bg-[#FFFDF9] dark:bg-[#1E1C1A] text-[#9E2A2B] dark:text-[#C94A4B] border-[#9E2A2B]/50 dark:border-[#C94A4B]/50'
                   : 'bg-[#FFFDF9] dark:bg-[#1E1C1A] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] hover:border-[#70685E] dark:hover:border-[#8C8479] border-[#E2DDD5] dark:border-[#2E2A26]'
               }`}
-              title={isSyncing ? 'Syncing with cloud...' : 'Sync board with cloud'}
-              aria-label="Sync ledger"
+              title={isSyncing ? 'Syncing with cloud...' : 'Sync tasks from cloud'}
+              aria-label="Sync tasks"
             >
               <RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />
             </button>
@@ -107,7 +116,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={toggleTheme}
               className="w-10 h-10 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] hover:border-[#70685E] dark:hover:border-[#8C8479] border border-[#E2DDD5] dark:border-[#2E2A26] transition-colors flex items-center justify-center shrink-0"
-              title={`Theme: ${settings.theme}. Click to switch.`}
+              title={`Theme: ${mounted ? settings.theme : 'light'}. Click to switch.`}
               aria-label="Toggle theme"
             >
               {getThemeIcon()}
@@ -120,7 +129,7 @@ export const Header: React.FC = () => {
           <div className="space-y-1.5">
             <div className="flex items-center justify-between font-mono text-[11px] tracking-wider text-[#70685E] dark:text-[#8C8479]">
               <span className="uppercase">
-                RESOLVED <strong className="text-[#1F1D1A] dark:text-[#EDE8E1] font-medium">{completedCount}/{totalCount}</strong>
+                COMPLETED <strong className="text-[#1F1D1A] dark:text-[#EDE8E1] font-medium">{completedCount}/{totalCount}</strong>
               </span>
               <span className="text-[#8B5E3C] dark:text-[#D4A373] font-semibold">
                 {todaysCompletionPercentage}%

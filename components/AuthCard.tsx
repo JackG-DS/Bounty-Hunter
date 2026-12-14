@@ -60,7 +60,7 @@ export const AuthCard: React.FC = () => {
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="font-mono text-[10px] tracking-widest uppercase text-[#8B5E3C] dark:text-[#D4A373] font-semibold">
-              Authenticated Ledger Account
+              Authenticated Account
             </p>
             <h4 className="font-serif font-semibold text-base text-[#1F1D1A] dark:text-[#EDE8E1] mt-0.5 truncate">
               {authUser.email || 'Authenticated User'}
@@ -93,7 +93,7 @@ export const AuthCard: React.FC = () => {
             Neon Auth Credentials
           </h3>
           <p className="text-xs text-[#70685E] dark:text-[#8C8479] mt-0.5">
-            Sign in to synchronize your OnDeck ledger across devices.
+            Sign in to synchronize your tasks across devices.
           </p>
         </div>
 

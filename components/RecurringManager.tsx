@@ -154,7 +154,7 @@ export const RecurringManager: React.FC = () => {
           Recurring Tasks
         </h2>
         <p className="text-xs sm:text-sm text-[#70685E] dark:text-[#8C8479] mt-0.5">
-          Configure daily or weekly templates that automatically post to Today&apos;s Tasks on rollover.
+          Configure daily or weekly templates that automatically appear in Today&apos;s Tasks on rollover.
         </p>
       </div>
 
@@ -208,7 +208,7 @@ export const RecurringManager: React.FC = () => {
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g., Morning inbox triage, Weekly ledger review..."
+              placeholder="e.g., Morning inbox review, Weekly sprint planning..."
               className="w-full h-11 font-sans text-sm bg-[#F7F5F0] dark:bg-[#151413] border border-[#E2DDD5] dark:border-[#2E2A26] rounded-md px-3 text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/60 dark:placeholder-[#8C8479]/60 focus:outline-none focus:border-[#1F1D1A] dark:focus:border-[#EDE8E1]"
             />
           </div>
@@ -350,17 +350,17 @@ export const RecurringManager: React.FC = () => {
             Active Templates ({recurringTasks.length})
           </h3>
           <span className="font-mono text-[11px] tracking-wider text-[#70685E] dark:text-[#8C8479]">
-            AUTO-POSTED
+            AUTO-ADDED
           </span>
         </div>
 
         {recurringTasks.length === 0 ? (
           <div className="text-center py-10 px-4 rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A]">
             <h4 className="font-serif font-semibold text-[#1F1D1A] dark:text-[#EDE8E1] text-base">
-              No Recurring Templates
+              No recurring templates yet
             </h4>
             <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-1.5 max-w-xs mx-auto">
-              Create a daily or weekly template above to populate your ledger automatically.
+              Create a daily or weekly template above to populate Today&apos;s Tasks automatically.
             </p>
           </div>
         ) : (
@@ -387,9 +387,6 @@ export const RecurringManager: React.FC = () => {
                         <p className="font-sans font-medium text-[15px] text-[#1F1D1A] dark:text-[#EDE8E1] break-words">
                           {task.title}
                         </p>
-                        <span className="font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373]">
-                          $100
-                        </span>
 
                         {hasNotes && !isExpanded && (
                           <button
@@ -526,7 +523,7 @@ export const RecurringManager: React.FC = () => {
                               </div>
                               <div className="mt-2 pt-2 border-t border-[#E2DDD5]/70 dark:border-[#2E2A26]/70 flex items-center text-[10px] uppercase tracking-wider text-[#70685E] dark:text-[#8C8479]">
                                 <span className="flex items-center gap-1">
-                                  <Edit3 className="w-2.5 h-2.5" /> Edit standing notes or accent
+                                  <Edit3 className="w-2.5 h-2.5" /> Edit notes or accent
                                 </span>
                               </div>
                             </div>

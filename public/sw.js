@@ -1,10 +1,14 @@
 // OnDeck PWA Service Worker
-const CACHE_NAME = 'ondeck-cache-v2';
+const CACHE_NAME = 'ondeck-cache-v3';
 const PRECACHE_ASSETS = [
   '/',
   '/manifest.json',
-  '/icons/icon-192.svg',
-  '/icons/icon-512.svg',
+  '/favicon.ico',
+  '/apple-touch-icon.png',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
+  '/icons/icon-192-maskable.png',
+  '/icons/icon-512-maskable.png',
 ];
 
 // Install Event - Precache shell assets
@@ -50,8 +54,10 @@ self.addEventListener('fetch', (event) => {
 
   // Next.js static chunks / fonts / icons -> Cache First
   if (
-    event.request.url.includes('/_next/static/') ||
-    event.request.url.includes('/icons/')
+    requestUrl.pathname.startsWith('/_next/static/') ||
+    requestUrl.pathname.startsWith('/icons/') ||
+    requestUrl.pathname === '/favicon.ico' ||
+    requestUrl.pathname === '/apple-touch-icon.png'
   ) {
     event.respondWith(
       caches.match(event.request).then((cachedResponse) => {

@@ -27,7 +27,6 @@ export const TomorrowPreview: React.FC = () => {
     updateDailyTaskTitle,
     updateDailyTaskNotes,
     updateDailyTaskColor,
-    getTaskBountyValue,
   } = useTaskContext();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -62,7 +61,7 @@ export const TomorrowPreview: React.FC = () => {
 
   const handleStartEditTitle = (task: DailyTask) => {
     setEditingTitleId(task.id);
-    setEditTitleValue(task.title);
+    setEditTitleValue(task.title.replace(/^[💰🎁]\s*/, ''));
   };
 
   const handleSaveTitle = (id: string) => {
@@ -119,8 +118,8 @@ export const TomorrowPreview: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2 min-w-0">
-          <span className="font-mono text-[10px] sm:text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] text-right">
-            DECAY PAUSED UNTIL TOMORROW
+          <span className="font-mono text-[10px] sm:text-[11px] tracking-wider text-[#70685E] dark:text-[#8C8479] text-right">
+            Tasks queued for tomorrow
           </span>
           {isOpen ? (
             <ChevronUp className="w-4 h-4 text-[#70685E] dark:text-[#8C8479] shrink-0" />
@@ -136,7 +135,7 @@ export const TomorrowPreview: React.FC = () => {
           {tomorrowTasks.length === 0 ? (
             <div className="text-center py-6 px-4 rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A]">
               <p className="font-serif font-semibold text-sm text-[#1F1D1A] dark:text-[#EDE8E1]">
-                No Tasks Queued for Tomorrow
+                No tasks queued for tomorrow
               </p>
               <p className="font-mono text-[11px] tracking-wider text-[#70685E] dark:text-[#8C8479] mt-1">
                 Switch the toggle above to &ldquo;Tomorrow&rdquo; to stage upcoming tasks.
@@ -151,7 +150,7 @@ export const TomorrowPreview: React.FC = () => {
               const taskColorKey = task.color || 'default';
               const accent = COLOR_ACCENTS[taskColorKey] || COLOR_ACCENTS.default;
               const isMoving = movingTaskId === task.id;
-              const bountyVal = getTaskBountyValue(task);
+              const displayTitle = task.title.replace(/^[💰🎁]\s*/, '');
 
               return (
                 <div
@@ -194,14 +193,7 @@ export const TomorrowPreview: React.FC = () => {
                       ) : (
                         <div className="flex items-baseline gap-2 flex-wrap">
                           <span className="font-sans font-medium text-sm text-[#1F1D1A] dark:text-[#EDE8E1] break-words">
-                            {task.title}
-                          </span>
-
-                          <span
-                            className="font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] shrink-0"
-                            title="Decay paused until moved to Today"
-                          >
-                            ${bountyVal}
+                            {displayTitle}
                           </span>
 
                           {hasNotes && !isExpanded && (
@@ -300,7 +292,7 @@ export const TomorrowPreview: React.FC = () => {
                             value={editNotesValue}
                             onChange={(e) => setEditNotesValue(e.target.value)}
                             rows={3}
-                            placeholder="Add ledger notes or checklist items..."
+                            placeholder="Add notes or checklist items..."
                             className="w-full bg-[#FFFDF9] dark:bg-[#151413] p-2.5 rounded-md text-xs font-mono border border-[#E2DDD5] dark:border-[#2E2A26] text-[#1F1D1A] dark:text-[#EDE8E1] focus:outline-none focus:border-[#1F1D1A] dark:focus:border-[#EDE8E1] leading-relaxed resize-y"
                           />
 

@@ -20,59 +20,6 @@ import { TaskItem } from './TaskItem';
 import { useTaskContext } from '@/context/TaskContext';
 import { X, RotateCcw } from 'lucide-react';
 
-export const WeeklyBountyLedgerCard: React.FC = () => {
-  const {
-    currentWeekBountyPool,
-    todayBountyEarned,
-    currentWeekRangeLabel,
-    isSundayPoolReset,
-    setActiveTab,
-  } = useTaskContext();
-
-  return (
-    <section
-      aria-label="Weekly bounty ledger summary"
-      className="rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] p-4 transition-colors"
-    >
-      <div className="flex items-start justify-between gap-2 mb-2">
-        <div>
-          <p className="font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479]">
-            WEEKLY BOUNTY LEDGER
-          </p>
-          <p className="font-mono text-xs font-medium text-[#1F1D1A] dark:text-[#EDE8E1] mt-0.5 uppercase">
-            {currentWeekRangeLabel}
-          </p>
-        </div>
-
-        {todayBountyEarned > 0 && (
-          <span className="px-2 py-0.5 bg-[#F2EFE9]/75 dark:bg-[#181615] border border-[#E2DDD5] dark:border-[#2E2A26] rounded-[4px] font-mono text-[11px] font-semibold text-[#8B5E3C] dark:text-[#D4A373] shrink-0">
-            +${todayBountyEarned} TODAY
-          </span>
-        )}
-      </div>
-
-      <div className="flex items-end justify-between gap-3 mt-3 pt-3 border-t border-[#E2DDD5] dark:border-[#2E2A26]">
-        <div>
-          <span className="font-serif text-3xl font-medium text-[#8B5E3C] dark:text-[#D4A373] tabular-nums leading-none">
-            ${currentWeekBountyPool.toLocaleString()}
-          </span>
-          <p className="font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] mt-1">
-            {isSundayPoolReset ? 'SUNDAY EOD RESET' : 'RESETS EOD SUNDAY'}
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('history')}
-          className="min-h-[40px] px-1 flex items-center font-mono text-xs font-medium text-[#1F1D1A] dark:text-[#EDE8E1] hover:text-[#8B5E3C] dark:hover:text-[#D4A373] transition-colors shrink-0"
-        >
-          Inspect Ledger &rarr;
-        </button>
-      </div>
-    </section>
-  );
-};
-
 export const DailyTaskList: React.FC = () => {
   const {
     todaysTasks,
@@ -148,7 +95,7 @@ export const DailyTaskList: React.FC = () => {
             </p>
             <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-0.5">
               {rolloverReport.migratedCount} open{' '}
-              {rolloverReport.migratedCount === 1 ? 'task' : 'tasks'} from yesterday moved to today&apos;s ledger.
+              {rolloverReport.migratedCount === 1 ? 'task' : 'tasks'} from yesterday moved to today&apos;s list.
             </p>
           </div>
           <button
@@ -170,7 +117,7 @@ export const DailyTaskList: React.FC = () => {
               Day Closed for the Evening
             </h3>
             <p className="text-xs text-[#70685E] dark:text-[#8C8479] mt-1 max-w-sm mx-auto">
-              Today&apos;s ledger is closed. Scheduled tasks and hourly bounty decay resume at rollover.
+              Today&apos;s list is wrapped up. Automatic On Deck pulls and recurring tasks resume at rollover.
             </p>
           </div>
           <button
@@ -188,10 +135,10 @@ export const DailyTaskList: React.FC = () => {
       {!isDayEnded && isTodayAllCompleted && poolTasks.length === 0 && (
         <div className="p-4 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] border-l-[3px] border-l-[#4A6B53] dark:border-l-[#6B9075] animate-fade-in">
           <h3 className="font-serif font-semibold text-base text-[#1F1D1A] dark:text-[#EDE8E1]">
-            Today&apos;s Ledger Complete
+            All Tasks Complete
           </h3>
           <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-0.5">
-            Every task and standing bounty on today&apos;s board has been claimed.
+            Every task on today&apos;s list and your On Deck queue has been completed.
           </p>
         </div>
       )}
@@ -209,7 +156,7 @@ export const DailyTaskList: React.FC = () => {
               onClick={() => setShowEndDayConfirm(true)}
               className="h-10 px-3 rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] font-mono text-xs tracking-wider text-[#1F1D1A] dark:text-[#EDE8E1] hover:bg-[#F2EFE9]/75 dark:hover:bg-[#181615] transition-colors"
               aria-label="End Day"
-              title="Close today's ledger and pause new pool draws"
+              title="Close today's list and pause automatic On Deck pulls"
             >
               End Day
             </button>
@@ -246,7 +193,7 @@ export const DailyTaskList: React.FC = () => {
                 End Day for Today?
               </h3>
               <p className="text-xs text-[#70685E] dark:text-[#8C8479] leading-relaxed">
-                This closes today&apos;s active board and pauses automatic On Deck bonus draws until tomorrow&apos;s rollover.
+                This wraps up today&apos;s list and pauses automatic On Deck pulls until tomorrow&apos;s rollover.
               </p>
             </div>
             <div className="flex items-center gap-2 pt-1">
@@ -280,7 +227,7 @@ export const DailyTaskList: React.FC = () => {
                 Clear All Tasks for Today?
               </h3>
               <p className="text-xs text-[#70685E] dark:text-[#8C8479] leading-relaxed">
-                This removes every entry from today&apos;s ledger. This action cannot be undone.
+                This removes every task from today&apos;s list. This action cannot be undone.
               </p>
             </div>
             <div className="flex items-center gap-2 pt-1">
@@ -312,7 +259,7 @@ export const DailyTaskList: React.FC = () => {
             Your list is clear
           </h3>
           <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-1.5 max-w-xs mx-auto">
-            Add a task above to start today&apos;s ledger, or pull one from On Deck.
+            Add a task above to plan your day, or pull one from On Deck.
           </p>
         </div>
       ) : (

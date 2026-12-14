@@ -67,7 +67,7 @@ export const PWAInstallBanner: React.FC = () => {
             Install OnDeck App
           </p>
           <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-0.5">
-            Add to your home screen for offline ledger access
+            Add to your home screen for quick offline access
           </p>
         </div>
 

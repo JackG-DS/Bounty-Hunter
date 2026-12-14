@@ -148,12 +148,12 @@ export function getOrCreateUserId(): string {
   return userId;
 }
 
-// Default Seed Data to give the user an immediate rewarding experience
+// Default Seed Data to give the user an immediate experience
 export const INITIAL_DAILY_TASKS = (userId: string, today: string): DailyTask[] => [
   {
     id: generateUUID(),
     user_id: userId,
-    title: 'Track down today’s primary ledger objective',
+    title: 'Prioritize today’s top three tasks',
     completed: false,
     order_index: 0,
     date_assigned: today,
@@ -162,7 +162,7 @@ export const INITIAL_DAILY_TASKS = (userId: string, today: string): DailyTask[] 
   {
     id: generateUUID(),
     user_id: userId,
-    title: 'Complete 30-minute deep focus dispatch',
+    title: 'Complete a 30-minute deep focus block',
     completed: false,
     order_index: 1,
     date_assigned: today,
@@ -171,7 +171,7 @@ export const INITIAL_DAILY_TASKS = (userId: string, today: string): DailyTask[] 
   {
     id: generateUUID(),
     user_id: userId,
-    title: 'Review afternoon correspondence & telegraph notes',
+    title: 'Review afternoon messages & follow-ups',
     completed: false,
     order_index: 2,
     date_assigned: today,
@@ -183,25 +183,25 @@ export const INITIAL_POOL_TASKS = (userId: string): PoolTask[] => [
   {
     id: generateUUID(),
     user_id: userId,
-    title: 'Read 15 pages of a frontier classic',
+    title: 'Read 15 pages of a book',
     created_at: new Date().toISOString(),
   },
   {
     id: generateUUID(),
     user_id: userId,
-    title: 'Tidy up the Sheriff’s desk & ledger files',
+    title: 'Organize workspace & desktop files',
     created_at: new Date().toISOString(),
   },
   {
     id: generateUUID(),
     user_id: userId,
-    title: 'Listen to an insightful dispatch or audio briefing',
+    title: 'Listen to a saved podcast or talk',
     created_at: new Date().toISOString(),
   },
   {
     id: generateUUID(),
     user_id: userId,
-    title: 'Prepare a hearty camp-style dinner',
+    title: 'Plan tomorrow’s priorities',
     created_at: new Date().toISOString(),
   },
 ];

@@ -33,16 +33,15 @@ export const PoolManager: React.FC = () => {
       <div className="p-4 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26]">
         <div className="flex items-baseline justify-between gap-2 flex-wrap">
           <h2 className="font-serif font-semibold text-lg text-[#1F1D1A] dark:text-[#EDE8E1]">
-            On Deck &mdash; Bonus Pool
+            On Deck
           </h2>
           <span className="font-mono text-[11px] tracking-wider px-2 py-0.5 rounded-[4px] border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#8B5E3C] dark:text-[#D4A373] font-semibold">
             {poolTasks.length} {poolTasks.length === 1 ? 'TASK' : 'TASKS'}
           </span>
         </div>
         <p className="text-xs sm:text-sm text-[#70685E] dark:text-[#8C8479] mt-1.5 leading-relaxed">
-          Stage supplemental tasks here. Each On Deck bonus task carries a fixed{' '}
-          <strong className="font-mono text-[#8B5E3C] dark:text-[#D4A373]">$10</strong>{' '}
-          bounty (no hourly decay). When 100% of Today&apos;s Tasks are completed, one task from On Deck is automatically promoted to your board.
+          Keep backlog tasks, side projects, and next-up ideas ready to go. Whenever you finish{' '}
+          <strong className="text-[#1F1D1A] dark:text-[#EDE8E1]">100%</strong> of today&apos;s tasks, OnDeck automatically pulls one task from here into Today.
         </p>
       </div>
 
@@ -55,13 +54,9 @@ export const PoolManager: React.FC = () => {
           type="text"
           value={newTitle}
           onChange={(e) => setNewTitle(e.target.value)}
-          placeholder="Add a $10 bonus task to On Deck..."
+          placeholder="Add a task to On Deck..."
           className="flex-1 min-w-0 h-full bg-transparent text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/70 dark:placeholder-[#8C8479]/70 font-sans text-sm px-3.5 focus:outline-none"
         />
-        <span className="w-px h-6 bg-[#E2DDD5] dark:bg-[#2E2A26] shrink-0" />
-        <span className="font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] px-3 select-none shrink-0">
-          $10
-        </span>
         <button
           type="submit"
           disabled={!newTitle.trim()}
@@ -76,10 +71,10 @@ export const PoolManager: React.FC = () => {
       {poolTasks.length === 0 ? (
         <div className="text-center py-10 px-4 rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A]">
           <h3 className="font-serif font-semibold text-[#1F1D1A] dark:text-[#EDE8E1] text-base">
-            On Deck is Empty
+            On Deck is empty
           </h3>
           <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-1.5 max-w-xs mx-auto">
-            Add secondary tasks above to draw from automatically whenever today&apos;s board is cleared.
+            Add next-up tasks above so they can automatically rotate in when you finish Today&apos;s list.
           </p>
         </div>
       ) : (
@@ -91,17 +86,9 @@ export const PoolManager: React.FC = () => {
                 key={task.id}
                 className="flex items-center justify-between gap-2.5 rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] px-3.5 py-2 hover:border-[#70685E]/50 dark:hover:border-[#8C8479]/50 transition-colors"
               >
-                <div className="flex items-baseline gap-2.5 min-w-0 flex-1 flex-wrap">
-                  <span className="font-sans font-medium text-[15px] text-[#1F1D1A] dark:text-[#EDE8E1] break-words">
-                    {cleanTitle}
-                  </span>
-                  <span
-                    className="font-mono text-sm tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] shrink-0"
-                    title="Fixed $10 bonus reward (no decay)"
-                  >
-                    $10
-                  </span>
-                </div>
+                <span className="font-sans font-medium text-[15px] text-[#1F1D1A] dark:text-[#EDE8E1] break-words min-w-0 flex-1">
+                  {cleanTitle}
+                </span>
 
                 <div className="flex items-center gap-1 shrink-0">
                   <button
@@ -117,7 +104,7 @@ export const PoolManager: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => deletePoolTask(task.id)}
-                    aria-label="Delete bonus task"
+                    aria-label="Delete queued task"
                     className="w-10 h-10 flex items-center justify-center text-[#70685E] dark:text-[#8C8479] hover:text-[#9E2A2B] dark:hover:text-[#C94A4B] rounded-md transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
