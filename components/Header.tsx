@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { CheckSquare, Flame, RefreshCw, Moon, Sun, Laptop, User } from 'lucide-react';
+import React from 'react';
+import { RefreshCw, Moon, Sun, Laptop, User, BookOpen } from 'lucide-react';
 import { useTaskContext } from '@/context/TaskContext';
 import { formatReadableDate } from '@/lib/storage';
 
@@ -17,13 +17,9 @@ export const Header: React.FC = () => {
     todaysCompletionPercentage,
     setActiveTab,
     authUser,
+    currentWeekBountyPool,
+    currentWeekRangeLabel,
   } = useTaskContext();
-
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const completedCount = todaysTasks.filter((t) => t.completed).length;
   const totalCount = todaysTasks.length;
@@ -35,42 +31,40 @@ export const Header: React.FC = () => {
   };
 
   const getThemeIcon = () => {
-    if (!mounted) return <Laptop className="w-4 h-4 text-slate-500 dark:text-slate-400" />;
-    if (settings.theme === 'light') return <Sun className="w-4 h-4 text-amber-500" />;
-    if (settings.theme === 'dark') return <Moon className="w-4 h-4 text-indigo-400" />;
-    return <Laptop className="w-4 h-4 text-slate-500 dark:text-slate-400" />;
+    if (settings.theme === 'light') return <Sun className="w-4 h-4 text-[#8B5E3C]" />;
+    if (settings.theme === 'dark') return <Moon className="w-4 h-4 text-[#D4A373]" />;
+    return <Laptop className="w-4 h-4 text-[#70685E] dark:text-[#8C8479]" />;
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
-      <div className="max-w-2xl mx-auto px-4 pt-3 pb-2.5">
-        {/* Top Row */}
-        <div className="flex items-center justify-between gap-2">
-          {/* App Mark & Name */}
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-sm shadow-emerald-500/20 text-white shrink-0">
-              <CheckSquare className="w-5 h-5" />
+    <header className="sticky top-0 z-30 bg-[#F7F5F0] dark:bg-[#151413] border-b border-[#E2DDD5] dark:border-[#2E2A26] transition-colors">
+      <div className="max-w-xl mx-auto px-4 pt-4 pb-3.5 space-y-3">
+        {/* Top Masthead Row */}
+        <div className="flex items-start justify-between gap-2">
+          {/* Masthead Title & Date */}
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-[#8B5E3C] dark:text-[#D4A373] shrink-0" />
+              <h1 className="font-serif tracking-tight font-semibold text-2xl text-[#1F1D1A] dark:text-[#EDE8E1] leading-none">
+                OnDeck
+              </h1>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[#70685E] dark:text-[#8C8479] border border-[#E2DDD5] dark:border-[#2E2A26] px-1.5 py-0.5 rounded-[2px] leading-none">
+                LEDGER
+              </span>
             </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h1 className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight truncate">
-                  OnDeck
-                </h1>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                {mounted ? formatReadableDate(settings.lastActiveDate) : '\u00A0'}
-              </p>
-            </div>
+            <p className="font-mono text-[11px] tracking-wider text-[#70685E] dark:text-[#8C8479] mt-1.5 uppercase whitespace-nowrap">
+              {formatReadableDate(settings.lastActiveDate)} &middot; STREAK {streakCount}D
+            </p>
           </div>
 
-          {/* Right Controls */}
+          {/* Right Controls & Running Total Ledger Badge */}
           <div className="flex items-center gap-1.5 shrink-0">
             {/* User Profile Pill if Authenticated */}
             {authUser.isAuthenticated && (
               <button
                 type="button"
                 onClick={() => setActiveTab('settings')}
-                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold max-w-[130px] truncate hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40 transition-colors"
+                className="hidden sm:flex items-center gap-1.5 h-10 px-2.5 rounded bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] hover:border-[#70685E] dark:hover:border-[#8C8479] font-mono text-xs tracking-wider max-w-[120px] truncate transition-colors"
                 title={`Signed in as ${authUser.email}`}
               >
                 <User className="w-3.5 h-3.5 shrink-0" />
@@ -78,65 +72,66 @@ export const Header: React.FC = () => {
               </button>
             )}
 
-            {/* Streak Pill */}
+            {/* Running Total Ledger Badge */}
             <button
               type="button"
               onClick={() => setActiveTab('history')}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200/60 dark:border-amber-800/40 text-amber-700 dark:text-amber-300 text-xs font-semibold tabular-nums hover:bg-amber-100/70 dark:hover:bg-amber-900/40 transition-colors"
-              title={`Current streak: ${mounted ? streakCount : 1} day${(mounted ? streakCount : 1) === 1 ? '' : 's'}`}
+              className="h-10 px-2.5 sm:px-3 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] hover:border-[#8B5E3C] dark:hover:border-[#D4A373] transition-colors flex items-center gap-1.5 whitespace-nowrap"
+              title={`Weekly Bounty Pool (${currentWeekRangeLabel}): $${currentWeekBountyPool.toLocaleString()} — Resets End of Day Sunday`}
             >
-              <Flame className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-              <span>{mounted ? streakCount : 1}d</span>
+              <span className="font-mono text-[10px] tracking-widest uppercase text-[#70685E] dark:text-[#8C8479] hidden xs:inline">
+                BOUNTY
+              </span>
+              <span className="font-mono text-xs font-semibold text-[#8B5E3C] dark:text-[#D4A373] tracking-wider">
+                ${currentWeekBountyPool.toLocaleString()}
+              </span>
             </button>
 
-            {/* Manual Refresh/Sync Button */}
+            {/* Manual Sync Button (40x40 touch target) */}
             <button
               type="button"
               onClick={() => refreshTasks()}
               disabled={isSyncing}
-              className={`p-1.5 rounded-xl text-xs transition-colors border flex items-center justify-center ${
+              className={`w-10 h-10 rounded font-mono text-xs transition-colors border flex items-center justify-center shrink-0 ${
                 isSyncing
-                  ? 'bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 border-slate-200 dark:border-slate-700 cursor-wait'
+                  ? 'bg-[#FFFDF9] dark:bg-[#1E1C1A] text-[#8B5E3C] dark:text-[#D4A373] border-[#E2DDD5] dark:border-[#2E2A26] cursor-wait'
                   : syncStatus === 'error'
-                  ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-900/50'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700'
+                  ? 'bg-[#FFFDF9] dark:bg-[#1E1C1A] text-[#9E2A2B] dark:text-[#C94A4B] border-[#9E2A2B]/50 dark:border-[#C94A4B]/50'
+                  : 'bg-[#FFFDF9] dark:bg-[#1E1C1A] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] hover:border-[#70685E] dark:hover:border-[#8C8479] border-[#E2DDD5] dark:border-[#2E2A26]'
               }`}
-              title={isSyncing ? 'Syncing...' : 'Refresh tasks from cloud'}
-              aria-label="Refresh tasks"
+              title={isSyncing ? 'Syncing with cloud...' : 'Sync board with cloud'}
+              aria-label="Sync ledger"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />
             </button>
 
-            {/* Theme Toggle */}
+            {/* Theme Toggle (40x40 touch target) */}
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors"
-              title={`Current theme: ${mounted ? settings.theme : 'system'}. Click to change.`}
-              aria-label="Toggle color theme"
+              className="w-10 h-10 rounded bg-[#FFFDF9] dark:bg-[#1E1C1A] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] hover:border-[#70685E] dark:hover:border-[#8C8479] border border-[#E2DDD5] dark:border-[#2E2A26] transition-colors flex items-center justify-center shrink-0"
+              title={`Current theme: ${settings.theme}. Click to cycle.`}
+              aria-label="Toggle theme"
             >
               {getThemeIcon()}
             </button>
           </div>
         </div>
 
-        {/* Progress Bar Row */}
+        {/* Hairline Progress Rule */}
         {totalCount > 0 && (
-          <div className="mt-2.5">
-            <div className="flex items-center justify-between text-xs mb-1 font-medium text-slate-600 dark:text-slate-400 tabular-nums">
-              <span>
-                Today&apos;s Progress:{' '}
-                <strong className="text-slate-900 dark:text-white">
-                  {completedCount}/{totalCount}
-                </strong>
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between font-mono text-[11px] tracking-wider text-[#70685E] dark:text-[#8C8479]">
+              <span className="uppercase">
+                RESOLVED <strong className="text-[#1F1D1A] dark:text-[#EDE8E1] font-medium">{completedCount}/{totalCount}</strong>
               </span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+              <span className="text-[#8B5E3C] dark:text-[#D4A373] font-semibold">
                 {todaysCompletionPercentage}%
               </span>
             </div>
-            <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div className="w-full h-[2px] bg-[#E2DDD5] dark:bg-[#2E2A26] overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500 ease-out"
+                className="h-full bg-[#8B5E3C] dark:bg-[#D4A373] transition-all duration-300 ease-out"
                 style={{ width: `${todaysCompletionPercentage}%` }}
               />
             </div>

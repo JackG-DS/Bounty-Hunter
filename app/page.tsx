@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 import { Header } from '@/components/Header';
-import { DailyTaskList } from '@/components/DailyTaskList';
+import { DailyTaskList, WeeklyBountyLedgerCard } from '@/components/DailyTaskList';
 import { TaskInput } from '@/components/TaskInput';
 import { PoolManager } from '@/components/PoolManager';
 import { RecurringManager } from '@/components/RecurringManager';
@@ -36,42 +36,43 @@ export default function Home() {
   }, [settings.theme]);
 
   return (
-    <main className="min-h-screen flex flex-col justify-between text-slate-900 dark:text-slate-100 pb-24 transition-colors">
-      {/* Sticky Header */}
+    <main className="min-h-screen flex flex-col justify-between bg-[#F7F5F0] dark:bg-[#151413] text-[#1F1D1A] dark:text-[#EDE8E1] pb-24 transition-colors">
+      {/* Sticky Editorial Masthead */}
       <Header />
 
-      {/* Main Container */}
-      <div className="flex-1 w-full max-w-2xl mx-auto px-4 py-5 space-y-5">
+      {/* Centered Distraction-Free Folio Column */}
+      <div className="flex-1 w-full max-w-xl mx-auto px-4 py-6 space-y-6">
         {/* Cloud Sync Offline/Error Fallback Banner */}
         <SyncErrorBanner />
 
         {/* PWA Install Notification */}
         <PWAInstallBanner />
 
-        {/* Tab 1: Today's Focus */}
+        {/* Tab 1: Today's Ledger */}
         {activeTab === 'today' && (
-          <div className="space-y-5 animate-fade-in">
+          <div className="space-y-6 animate-fade-in">
             <TaskInput />
             <DailyTaskList />
             <TomorrowPreview />
+            <WeeklyBountyLedgerCard />
           </div>
         )}
 
-        {/* Tab 2: Bonus Task Pool */}
+        {/* Tab 2: On Deck Bonus Pool */}
         {activeTab === 'pool' && (
           <div className="animate-fade-in">
             <PoolManager />
           </div>
         )}
 
-        {/* Tab 3: Recurring Tasks Management */}
+        {/* Tab 3: Recurring Tasks */}
         {activeTab === 'recurring' && (
           <div className="animate-fade-in">
             <RecurringManager />
           </div>
         )}
 
-        {/* Tab 4: History & Past Logs */}
+        {/* Tab 4: History & Ledger Archive */}
         {activeTab === 'history' && (
           <div className="animate-fade-in">
             <HistoryView />
@@ -89,7 +90,7 @@ export default function Home() {
       {/* Bonus Reward Celebration Modal */}
       <BonusCelebrationModal />
 
-      {/* Mobile-First Bottom Navigation Bar */}
+      {/* Centered Tactile Bottom Navigation Rail */}
       <BottomNav />
     </main>
   );

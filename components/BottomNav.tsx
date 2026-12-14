@@ -10,63 +10,43 @@ export const BottomNav: React.FC = () => {
 
   const uncompletedTodayCount = todaysTasks.filter((t) => !t.completed).length;
 
-  const navItems: {
-    tab: ActiveTab;
-    label: string;
-    icon: React.ReactNode;
-    badge?: number;
-    activeClass: string;
-    indicatorClass: string;
-    badgeClass: string;
-  }[] = [
+  const navItems: { tab: ActiveTab; label: string; icon: React.ReactNode; badge?: number }[] = [
     {
       tab: 'today',
       label: 'Today',
-      icon: <CheckSquare className="w-4 h-4 sm:w-5 sm:h-5" />,
+      icon: <CheckSquare className="w-4 h-4" />,
       badge: uncompletedTodayCount > 0 ? uncompletedTodayCount : undefined,
-      activeClass: 'text-emerald-600 dark:text-emerald-400 font-semibold',
-      indicatorClass: 'bg-emerald-500',
-      badgeClass: 'bg-emerald-500 text-white',
     },
     {
       tab: 'pool',
       label: 'On Deck',
-      icon: <Layers className="w-4 h-4 sm:w-5 sm:h-5" />,
+      icon: <Layers className="w-4 h-4" />,
       badge: poolTasks.length > 0 ? poolTasks.length : undefined,
-      activeClass: 'text-indigo-600 dark:text-indigo-400 font-semibold',
-      indicatorClass: 'bg-indigo-500',
-      badgeClass: 'bg-indigo-500 text-white',
     },
     {
       tab: 'recurring',
       label: 'Recurring',
-      icon: <Repeat className="w-4 h-4 sm:w-5 sm:h-5" />,
+      icon: <Repeat className="w-4 h-4" />,
       badge: recurringTasks.length > 0 ? recurringTasks.length : undefined,
-      activeClass: 'text-sky-600 dark:text-sky-400 font-semibold',
-      indicatorClass: 'bg-sky-500',
-      badgeClass: 'bg-sky-500 text-white',
     },
     {
       tab: 'history',
       label: 'History',
-      icon: <History className="w-4 h-4 sm:w-5 sm:h-5" />,
-      activeClass: 'text-emerald-600 dark:text-emerald-400 font-semibold',
-      indicatorClass: 'bg-emerald-500',
-      badgeClass: 'bg-slate-600 text-white',
+      icon: <History className="w-4 h-4" />,
     },
     {
       tab: 'settings',
       label: 'Settings',
-      icon: <Settings className="w-4 h-4 sm:w-5 sm:h-5" />,
-      activeClass: 'text-emerald-600 dark:text-emerald-400 font-semibold',
-      indicatorClass: 'bg-emerald-500',
-      badgeClass: 'bg-slate-600 text-white',
+      icon: <Settings className="w-4 h-4" />,
     },
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800/80 pb-safe transition-colors">
-      <div className="max-w-2xl mx-auto px-2 sm:px-4 h-16 flex items-center justify-around">
+    <nav
+      aria-label="Primary navigation"
+      className="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF9] dark:bg-[#1E1C1A] border-t border-[#E2DDD5] dark:border-[#2E2A26] pb-safe transition-colors"
+    >
+      <div className="max-w-xl mx-auto px-2 h-14 flex items-center justify-around">
         {navItems.map((item) => {
           const isActive = activeTab === item.tab;
           return (
@@ -74,28 +54,24 @@ export const BottomNav: React.FC = () => {
               key={item.tab}
               type="button"
               onClick={() => setActiveTab(item.tab)}
-              className={`relative flex flex-col items-center justify-center flex-1 py-1.5 rounded-2xl transition-colors ${
+              className={`relative flex flex-col items-center justify-center flex-1 h-full min-h-[56px] transition-colors ${
                 isActive
-                  ? item.activeClass
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                  ? 'text-[#1F1D1A] dark:text-[#EDE8E1] font-semibold'
+                  : 'text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]'
               }`}
             >
               {isActive && (
-                <span
-                  className={`absolute top-0 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full ${item.indicatorClass}`}
-                />
+                <span className="absolute top-0 left-3 right-3 h-[2px] bg-[#8B5E3C] dark:bg-[#D4A373]" />
               )}
               <div className="relative">
                 {item.icon}
                 {item.badge !== undefined && (
-                  <span
-                    className={`absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] text-[10px] font-bold tabular-nums flex items-center justify-center rounded-full px-1 shadow-xs ${item.badgeClass}`}
-                  >
+                  <span className="absolute -top-1.5 -right-3.5 min-w-[16px] h-[15px] font-mono text-[9px] tracking-wider font-semibold flex items-center justify-center rounded-[2px] px-1 bg-[#F7F5F0] dark:bg-[#151413] text-[#8B5E3C] dark:text-[#D4A373] border border-[#E2DDD5] dark:border-[#2E2A26]">
                     {item.badge}
                   </span>
                 )}
               </div>
-              <span className="text-[10px] sm:text-[11px] mt-1 tracking-tight">
+              <span className="font-mono text-[10px] uppercase tracking-wider mt-1 leading-none">
                 {item.label}
               </span>
             </button>

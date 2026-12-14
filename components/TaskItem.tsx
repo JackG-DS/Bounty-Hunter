@@ -10,8 +10,6 @@ import {
   Edit3,
   CheckCheck,
   X,
-  ChevronDown,
-  ChevronUp,
   FileText,
   Save,
   Plus,
@@ -27,13 +25,13 @@ interface TaskItemProps {
 }
 
 export const COLOR_ACCENTS: Record<string, { borderLeft: string }> = {
-  red: { borderLeft: 'border-l-4 border-l-rose-500' },
-  orange: { borderLeft: 'border-l-4 border-l-orange-500' },
-  amber: { borderLeft: 'border-l-4 border-l-amber-500' },
-  emerald: { borderLeft: 'border-l-4 border-l-emerald-500' },
-  blue: { borderLeft: 'border-l-4 border-l-blue-500' },
-  purple: { borderLeft: 'border-l-4 border-l-violet-500' },
-  default: { borderLeft: '' },
+  red: { borderLeft: 'border-l-[3px] border-l-[#9E2A2B] dark:border-l-[#C94A4B]' },
+  orange: { borderLeft: 'border-l-[3px] border-l-[#B85D3B] dark:border-l-[#D47A55]' },
+  amber: { borderLeft: 'border-l-[3px] border-l-[#8B5E3C] dark:border-l-[#D4A373]' },
+  emerald: { borderLeft: 'border-l-[3px] border-l-[#4A6B53] dark:border-l-[#6B9075]' },
+  blue: { borderLeft: 'border-l-[3px] border-l-[#4A6278] dark:border-l-[#6C8CA8]' },
+  purple: { borderLeft: 'border-l-[3px] border-l-[#6E536E] dark:border-l-[#967596]' },
+  default: { borderLeft: 'border-l-[3px] border-l-transparent' },
 };
 
 export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false }) => {
@@ -43,14 +41,17 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
     updateDailyTaskNotes,
     updateDailyTaskColor,
     deleteDailyTask,
+    getTaskBountyValue,
+    getTaskMinutesUntilDecay,
     isTaskBonus,
   } = useTaskContext();
 
-  const isOnDeck = isTaskBonus(task);
-  const displayTitle = task.title.replace(/^[💰🎁]\s*/, '');
+  const bountyValue = getTaskBountyValue(task);
+  const minutesUntilDecay = getTaskMinutesUntilDecay(task);
+  const isBonus = isTaskBonus(task);
 
   const [isEditingTitle, setIsEditingTitle] = useState(false);
-  const [editTitle, setEditTitle] = useState(displayTitle);
+  const [editTitle, setEditTitle] = useState(task.title);
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [isEditingNotes, setIsEditingNotes] = useState(false);
@@ -78,10 +79,6 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
   };
 
   useEffect(() => {
-    setEditTitle(task.title.replace(/^[💰🎁]\s*/, ''));
-  }, [task.title]);
-
-  useEffect(() => {
     setEditNotes(task.notes || '');
   }, [task.notes]);
 
@@ -106,7 +103,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
     if (editTitle.trim()) {
       updateDailyTaskTitle(task.id, editTitle.trim());
     } else {
-      setEditTitle(displayTitle);
+      setEditTitle(task.title);
     }
     setIsEditingTitle(false);
   };
@@ -123,7 +120,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
     if (e.key === 'Enter') {
       handleSaveTitle();
     } else if (e.key === 'Escape') {
-      setEditTitle(displayTitle);
+      setEditTitle(task.title);
       setIsEditingTitle(false);
     }
   };
@@ -136,193 +133,219 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
     <div
       ref={setNodeRef}
       style={style}
-      className={`group relative rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-3.5 shadow-xs transition-all select-none ${
+      className={`group relative bg-[#FFFDF9] dark:bg-[#1E1C1A] transition-colors select-none ${
         accent.borderLeft
       } ${
         isDragging
-          ? 'z-50 opacity-95 ring-2 ring-emerald-500/50 shadow-lg'
-          : 'hover:border-slate-300 dark:hover:border-slate-700'
+          ? 'z-50 opacity-95 ring-1 ring-[#8B5E3C] dark:ring-[#D4A373]'
+          : 'hover:bg-[#F2EFE9]/35 dark:hover:bg-[#2B2A28]/35'
       }`}
     >
-      {/* Main Task Row */}
-      <div className="flex items-center gap-2.5">
-        {/* Drag Handle */}
-        {!isDragDisabled && (
+      {/* Main Ledger Row */}
+      <div className="flex items-center justify-between gap-1.5 pl-1 pr-2 py-1.5">
+        <div className="flex items-center min-w-0 flex-1">
+          {/* Drag Handle (generous touch area) */}
+          {!isDragDisabled && (
+            <button
+              type="button"
+              aria-label="Drag to reorder task"
+              {...attributes}
+              {...listeners}
+              className="cursor-grab active:cursor-grabbing w-7 h-10 flex items-center justify-center text-[#70685E]/50 dark:text-[#8C8479]/50 hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] transition-colors touch-none focus:outline-none shrink-0"
+            >
+              <GripVertical className="w-3.5 h-3.5" />
+            </button>
+          )}
+
+          {/* Square Mechanical Checkbox (40x40 hit target) */}
           <button
             type="button"
-            aria-label="Drag to reorder task"
-            {...attributes}
-            {...listeners}
-            className="cursor-grab active:cursor-grabbing p-0.5 -ml-1 text-slate-300 dark:text-slate-600 hover:text-slate-500 dark:hover:text-slate-400 transition-colors touch-none focus:outline-none shrink-0"
+            onClick={() => toggleDailyTask(task.id)}
+            aria-label={task.completed ? 'Mark task as incomplete' : 'Mark task as complete'}
+            className="w-10 h-10 flex items-center justify-center shrink-0 focus:outline-none"
           >
-            <GripVertical className="w-4 h-4" />
-          </button>
-        )}
-
-        {/* Circular Checkbox */}
-        <button
-          type="button"
-          onClick={() => toggleDailyTask(task.id)}
-          aria-label={task.completed ? 'Mark task as incomplete' : 'Mark task as complete'}
-          className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-all ${
-            task.completed
-              ? 'bg-emerald-500 border border-emerald-500 text-white shadow-xs'
-              : 'border-2 border-slate-300 dark:border-slate-600 hover:border-emerald-500 dark:hover:border-emerald-400 bg-transparent'
-          }`}
-        >
-          {task.completed && <Check className="w-3 h-3 stroke-[3]" />}
-        </button>
-
-        {/* Task Title / Inline Edit */}
-        <div className="flex-1 min-w-0">
-          {isEditingTitle ? (
-            <div className="flex items-center gap-1.5">
-              <input
-                ref={titleInputRef}
-                type="text"
-                value={editTitle}
-                onChange={(e) => setEditTitle(e.target.value)}
-                onKeyDown={handleTitleKeyDown}
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-emerald-500 rounded-xl px-2.5 py-1 text-sm font-medium text-slate-900 dark:text-white focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={handleSaveTitle}
-                className="p-1.5 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 rounded-lg"
-                title="Save title"
-              >
-                <CheckCheck className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setEditTitle(displayTitle);
-                  setIsEditingTitle(false);
-                }}
-                className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg"
-                title="Cancel"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2 flex-wrap">
-              <span
-                onClick={() => toggleDailyTask(task.id)}
-                className={`font-medium text-sm sm:text-base break-words cursor-pointer transition-all ${
-                  task.completed
-                    ? 'opacity-50 text-slate-400 dark:text-slate-500 line-through'
-                    : 'text-slate-800 dark:text-slate-100'
-                }`}
-              >
-                {displayTitle}
-              </span>
-
-              {/* On Deck Badge */}
-              {isOnDeck && (
-                <span className="inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/50 shrink-0">
-                  On Deck
-                </span>
-              )}
-
-              {/* Note Indicator */}
-              {hasNotes && !isExpanded && (
-                <button
-                  type="button"
-                  onClick={() => setIsExpanded(true)}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
-                  title="View notes"
-                >
-                  <FileText className="w-3 h-3" />
-                  <span>Notes</span>
-                </button>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Action Buttons: Expand Chevron, Edit & Delete */}
-        {!isEditingTitle && (
-          <div className="flex items-center gap-0.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => setIsExpanded(!isExpanded)}
-              aria-label={isExpanded ? 'Collapse notes' : 'Expand notes'}
-              title={isExpanded ? 'Collapse details' : 'Expand details & notes'}
-              className={`p-1.5 rounded-lg text-xs flex items-center transition-colors ${
-                isExpanded || hasNotes
-                  ? 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
-                  : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 opacity-90 sm:opacity-0 group-hover:opacity-100'
+            <span
+              className={`w-[18px] h-[18px] rounded-[3px] flex items-center justify-center transition-colors ${
+                task.completed
+                  ? 'border border-[#8B5E3C] dark:border-[#D4A373] bg-[#8B5E3C] dark:bg-[#D4A373] text-[#FFFDF9] dark:text-[#151413]'
+                  : 'border border-[#70685E]/60 dark:border-[#8C8479]/60 hover:border-[#1F1D1A] dark:hover:border-[#EDE8E1] bg-[#F7F5F0] dark:bg-[#151413]'
               }`}
             >
-              {isExpanded ? (
-                <ChevronUp className="w-4 h-4" />
-              ) : (
-                <ChevronDown className="w-4 h-4" />
-              )}
-            </button>
+              {task.completed && <Check className="w-3 h-3 stroke-[2.75]" />}
+            </span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => setIsEditingTitle(true)}
-              aria-label="Edit task title"
-              className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors opacity-90 sm:opacity-0 group-hover:opacity-100"
-            >
-              <Edit3 className="w-4 h-4" />
-            </button>
+          {/* Task Title / Inline Edit */}
+          <div className="flex-1 min-w-0 py-1 pr-2">
+            {isEditingTitle ? (
+              <div className="flex items-center gap-1">
+                <input
+                  ref={titleInputRef}
+                  type="text"
+                  value={editTitle}
+                  onChange={(e) => setEditTitle(e.target.value)}
+                  onKeyDown={handleTitleKeyDown}
+                  className="w-full bg-[#F7F5F0] dark:bg-[#151413] border border-[#8B5E3C] dark:border-[#D4A373] rounded px-2.5 py-1.5 text-sm font-sans text-[#1F1D1A] dark:text-[#EDE8E1] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={handleSaveTitle}
+                  className="w-10 h-10 flex items-center justify-center text-[#8B5E3C] dark:text-[#D4A373] hover:opacity-80 shrink-0"
+                  title="Save title"
+                  aria-label="Save title"
+                >
+                  <CheckCheck className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditTitle(task.title);
+                    setIsEditingTitle(false);
+                  }}
+                  className="w-10 h-10 flex items-center justify-center text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] shrink-0"
+                  title="Cancel"
+                  aria-label="Cancel edit"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-baseline gap-2 flex-wrap">
+                <span
+                  onClick={() => toggleDailyTask(task.id)}
+                  className={`font-sans text-sm sm:text-[15px] leading-snug break-words cursor-pointer transition-colors ${
+                    task.completed
+                      ? 'opacity-55 text-[#70685E] dark:text-[#8C8479] line-through'
+                      : 'text-[#1F1D1A] dark:text-[#EDE8E1]'
+                  }`}
+                >
+                  {task.title}
+                </span>
 
-            <button
-              type="button"
-              onClick={() => deleteDailyTask(task.id)}
-              aria-label="Delete task"
-              className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors opacity-90 sm:opacity-0 group-hover:opacity-100"
+                {hasNotes && !isExpanded && (
+                  <button
+                    type="button"
+                    onClick={() => setIsExpanded(true)}
+                    className="inline-flex items-center gap-1 font-mono text-[10px] tracking-wider uppercase px-1.5 py-0.5 rounded-[2px] border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] transition-colors"
+                    title="View notes"
+                  >
+                    <FileText className="w-2.5 h-2.5" />
+                    <span>Notes</span>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Right Ledger Column: [CLAIMED] Stamp, Tabular $ Bounty & Row Actions */}
+        {!isEditingTitle && (
+          <div className="flex items-center gap-1.5 shrink-0">
+            {task.completed && (
+              <span className="font-mono text-[10px] tracking-wider uppercase font-semibold text-[#9E2A2B] dark:text-[#C94A4B] border border-[#9E2A2B] dark:border-[#C94A4B] px-1.5 py-0.5 rounded-[2px] leading-none shrink-0">
+                [CLAIMED]
+              </span>
+            )}
+
+            <span
+              className="font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] w-10 text-right shrink-0"
+              title={
+                isBonus
+                  ? task.completed
+                    ? 'On Deck bonus claimed: +$10 added to weekly ledger'
+                    : 'On Deck bonus task: Fixed $10 value (no decay)'
+                  : task.completed
+                  ? `Task reward claimed: +$${bountyValue} added to weekly ledger`
+                  : bountyValue <= 20
+                  ? 'Minimum floor reached ($20)'
+                  : `Decreases by $1/hr (min $20). Next -$1 in ${minutesUntilDecay ?? 60}m`
+              }
             >
-              <Trash2 className="w-4 h-4" />
-            </button>
+              ${bountyValue}
+            </span>
+
+            <div className="flex items-center">
+              <button
+                type="button"
+                onClick={() => setIsExpanded(!isExpanded)}
+                aria-label={isExpanded ? 'Collapse notes' : 'Expand notes'}
+                title={isExpanded ? 'Collapse notes & accent' : 'Notes & accent'}
+                className={`w-9 h-10 flex items-center justify-center rounded transition-colors ${
+                  isExpanded || hasNotes
+                    ? 'text-[#8B5E3C] dark:text-[#D4A373]'
+                    : 'text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] sm:opacity-60 group-hover:opacity-100'
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsEditingTitle(true)}
+                aria-label="Edit task title"
+                title="Edit title"
+                className="w-9 h-10 flex items-center justify-center text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] rounded transition-colors sm:opacity-60 group-hover:opacity-100"
+              >
+                <Edit3 className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => deleteDailyTask(task.id)}
+                aria-label="Delete task"
+                title="Delete task"
+                className="w-9 h-10 flex items-center justify-center text-[#70685E] dark:text-[#8C8479] hover:text-[#9E2A2B] dark:hover:text-[#C94A4B] rounded transition-colors sm:opacity-60 group-hover:opacity-100"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         )}
       </div>
 
-      {/* Expandable Notes Drawer */}
+      {/* Inline Recessed Notes Sub-Row */}
       {isExpanded && (
-        <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 animate-fade-in space-y-2.5">
+        <div className="px-4 py-3 bg-[#F2EFE9]/50 dark:bg-[#181615] border-t border-[#E2DDD5] dark:border-[#2E2A26] animate-fade-in space-y-2.5">
           {isEditingNotes ? (
             <div className="space-y-2.5">
-              {/* Color Selector in Edit Mode */}
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                  <Palette className="w-3.5 h-3.5" />
-                  <span>Color Tag</span>
+              {/* Accent Selector in Edit Mode */}
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] flex items-center gap-1.5">
+                  <Palette className="w-3 h-3" />
+                  <span>Left Accent Rule</span>
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   {TASK_COLOR_PALETTE.map((p) => (
                     <button
                       key={p.id}
                       type="button"
                       onClick={() => setSelectedColor(p.id)}
                       title={p.name}
-                      className={`w-4 h-4 rounded-full transition-transform ${p.bgClass} ${
+                      aria-label={`Accent ${p.name}`}
+                      className={`w-6 h-6 rounded-[2px] flex items-center justify-center transition-all ${
                         selectedColor === p.id
-                          ? 'ring-2 ring-slate-900 dark:ring-white ring-offset-2 ring-offset-white dark:ring-offset-slate-900 scale-110'
-                          : 'opacity-75 hover:opacity-100'
+                          ? 'ring-1 ring-[#1F1D1A] dark:ring-[#EDE8E1] bg-[#FFFDF9] dark:bg-[#1E1C1A]'
+                          : 'hover:bg-[#FFFDF9]/60 dark:hover:bg-[#1E1C1A]/60'
                       }`}
-                    />
+                    >
+                      <span className={`w-3.5 h-3.5 rounded-[2px] ${p.bgClass}`} />
+                    </button>
                   ))}
                 </div>
               </div>
 
               {/* Notes Textarea */}
               <div className="space-y-1">
-                <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-                  <span>Notes</span>
+                <div className="font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479]">
+                  Ledger Notes
                 </div>
                 <textarea
                   ref={notesTextareaRef}
                   value={editNotes}
                   onChange={(e) => setEditNotes(e.target.value)}
                   rows={3}
-                  placeholder="Add notes, details, or subtasks..."
-                  className="w-full bg-slate-50 dark:bg-slate-800/80 p-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 leading-relaxed resize-y"
+                  placeholder="Add ledger notes, checklist items, or context..."
+                  className="w-full bg-[#FFFDF9] dark:bg-[#151413] p-2.5 rounded text-xs font-mono border border-[#E2DDD5] dark:border-[#2E2A26] text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/60 dark:placeholder-[#8C8479]/60 focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#D4A373] leading-relaxed resize-y"
                 />
               </div>
 
@@ -334,14 +357,14 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
                     setSelectedColor((task.color as TaskColor) || 'default');
                     setIsEditingNotes(false);
                   }}
-                  className="px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                  className="h-10 px-3 font-mono text-xs uppercase tracking-wider rounded border border-[#E2DDD5] dark:border-[#2E2A26] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveNotes}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1"
+                  className="h-10 bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 font-mono text-xs font-semibold uppercase tracking-wider px-3.5 rounded transition-opacity flex items-center gap-1.5"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>Save</span>
@@ -353,15 +376,15 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
               {hasNotes ? (
                 <div
                   onClick={() => setIsEditingNotes(true)}
-                  className="cursor-pointer bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all"
+                  className="cursor-pointer bg-[#FFFDF9] dark:bg-[#151413] p-3 rounded text-xs font-mono text-[#1F1D1A] dark:text-[#EDE8E1] border border-[#E2DDD5] dark:border-[#2E2A26] hover:border-[#8B5E3C] dark:hover:border-[#D4A373] transition-colors"
                   title="Click to edit notes"
                 >
                   <div className="whitespace-pre-wrap leading-relaxed">
                     {task.notes}
                   </div>
-                  <div className="mt-2 pt-1.5 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="mt-2.5 pt-2 border-t border-[#E2DDD5]/70 dark:border-[#2E2A26]/70 flex items-center justify-between text-[10px] uppercase tracking-wider text-[#70685E] dark:text-[#8C8479]">
                     <span className="flex items-center gap-1">
-                      <Edit3 className="w-3 h-3" /> Edit notes or color tag
+                      <Edit3 className="w-2.5 h-2.5" /> Edit notes or left accent
                     </span>
                   </div>
                 </div>
@@ -369,10 +392,10 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isDragDisabled = false
                 <button
                   type="button"
                   onClick={() => setIsEditingNotes(true)}
-                  className="w-full bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 border border-dashed border-slate-200 dark:border-slate-700 transition-colors flex items-center justify-center gap-1.5"
+                  className="w-full min-h-[40px] bg-[#FFFDF9] dark:bg-[#151413] p-2.5 rounded text-xs font-mono tracking-wider text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] border border-[#E2DDD5] dark:border-[#2E2A26] hover:border-[#8B5E3C] dark:hover:border-[#D4A373] transition-colors flex items-center justify-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  <span>Add notes or color tag</span>
+                  <span>Add notes, checklist items, or accent color</span>
                 </button>
               )}
             </div>

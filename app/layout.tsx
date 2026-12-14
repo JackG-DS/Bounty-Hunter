@@ -1,11 +1,34 @@
 import type { Metadata, Viewport } from 'next';
+import { Newsreader, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { TaskProvider } from '@/context/TaskContext';
 
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-serif',
+  display: 'swap',
+  adjustFontFallback: false,
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: 'OnDeck — Daily To-Do & On Deck Queue',
+  title: 'OnDeck — Daily Task & Bounty Ledger',
   description:
-    'A modern daily to-do list app with an On Deck queue that keeps you moving when you finish today’s tasks.',
+    'A tactile editorial print-ledger for daily focus, recurring standing tasks, and bounty tracking.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -24,7 +47,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: 'cover',
-  themeColor: '#0f172a',
+  themeColor: '#151413',
 };
 
 export default function RootLayout({
@@ -33,8 +56,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="antialiased font-sans bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 select-none sm:select-auto">
+    <html
+      lang="en"
+      className={`dark ${newsreader.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="antialiased font-sans bg-[#F7F5F0] dark:bg-[#151413] text-[#1F1D1A] dark:text-[#EDE8E1] select-none sm:select-auto">
         <TaskProvider>
           {children}
         </TaskProvider>

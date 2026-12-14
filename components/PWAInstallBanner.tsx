@@ -61,13 +61,13 @@ export const PWAInstallBanner: React.FC = () => {
 
   return (
     <>
-      <div className="p-3.5 bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs flex items-center justify-between gap-2 animate-fade-in">
-        <div>
-          <p className="font-semibold text-sm text-slate-900 dark:text-white">
-            Install OnDeck
+      <div className="p-3.5 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] rounded flex items-center justify-between gap-2 animate-fade-in">
+        <div className="min-w-0">
+          <p className="font-serif font-semibold text-sm text-[#1F1D1A] dark:text-[#EDE8E1]">
+            Install OnDeck App
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Add to your home screen for quick offline access
+          <p className="font-mono text-xs tracking-wider text-[#70685E] dark:text-[#8C8479] mt-0.5">
+            Add to your home screen for offline ledger access
           </p>
         </div>
 
@@ -75,7 +75,7 @@ export const PWAInstallBanner: React.FC = () => {
           <button
             type="button"
             onClick={handleInstallClick}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl flex items-center gap-1 transition-colors"
+            className="h-10 bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 font-mono text-xs font-semibold uppercase tracking-wider px-3 rounded flex items-center gap-1.5"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Install</span>
@@ -83,7 +83,7 @@ export const PWAInstallBanner: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsDismissed(true)}
-            className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg transition-colors"
+            className="w-10 h-10 flex items-center justify-center text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] rounded transition-colors"
             aria-label="Dismiss banner"
           >
             <X className="w-4 h-4" />
@@ -91,22 +91,21 @@ export const PWAInstallBanner: React.FC = () => {
         </div>
       </div>
 
-      {/* iOS Installation Instructions Modal */}
       {showIOSGuide && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="w-full max-w-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl space-y-4 text-center">
-            <h3 className="font-bold text-base text-slate-900 dark:text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#151413]/75 backdrop-blur-sm">
+          <div className="w-full max-w-xs bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] rounded p-5 space-y-4 text-center">
+            <h3 className="font-serif font-semibold text-base text-[#1F1D1A] dark:text-[#EDE8E1]">
               Install on iOS (Safari)
             </h3>
 
-            <div className="text-left space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
+            <div className="text-left space-y-2.5 text-xs text-[#70685E] dark:text-[#8C8479]">
               <p>
-                1. Tap the <strong className="text-slate-900 dark:text-white">Share</strong> button{' '}
+                1. Tap the <strong className="text-[#1F1D1A] dark:text-[#EDE8E1]">Share</strong> button{' '}
                 <Share className="w-3.5 h-3.5 inline mx-0.5" /> in Safari&apos;s toolbar.
               </p>
               <p>
                 2. Scroll down and select{' '}
-                <strong className="text-slate-900 dark:text-white">Add to Home Screen</strong>{' '}
+                <strong className="text-[#1F1D1A] dark:text-[#EDE8E1]">Add to Home Screen</strong>{' '}
                 <PlusSquare className="w-3.5 h-3.5 inline mx-0.5" />.
               </p>
             </div>
@@ -114,9 +113,9 @@ export const PWAInstallBanner: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowIOSGuide(false)}
-              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors"
+              className="w-full h-10 bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 font-mono text-xs font-semibold uppercase tracking-wider px-3.5 rounded transition-opacity"
             >
-              Got it
+              Understood
             </button>
           </div>
         </div>

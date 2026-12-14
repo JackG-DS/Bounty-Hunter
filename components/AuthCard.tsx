@@ -1,12 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import {
-  LogOut,
-  AlertCircle,
-  CheckCircle2,
-  Loader2,
-} from 'lucide-react';
+import { LogOut, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import { useTaskContext } from '@/context/TaskContext';
 
 export const AuthCard: React.FC = () => {
@@ -49,25 +44,25 @@ export const AuthCard: React.FC = () => {
     if (mode === 'signin') {
       const ok = await handleSignIn(email, password);
       if (ok) {
-        setSuccessMessage('Signed in successfully.');
+        setSuccessMessage('Signed in to Neon Auth successfully.');
       }
     } else {
       const ok = await handleSignUp(email, password);
       if (ok) {
-        setSuccessMessage('Account created and signed in.');
+        setSuccessMessage('Neon Auth account created and signed in.');
       }
     }
   };
 
   if (authUser.isAuthenticated) {
     return (
-      <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+      <div className="p-4 rounded bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26]">
         <div className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-              Signed In
+          <div className="min-w-0">
+            <p className="font-mono text-[10px] tracking-widest uppercase text-[#8B5E3C] dark:text-[#D4A373] font-semibold">
+              Authenticated Ledger Account
             </p>
-            <h4 className="font-semibold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">
+            <h4 className="font-serif font-semibold text-base text-[#1F1D1A] dark:text-[#EDE8E1] mt-0.5 truncate">
               {authUser.email || 'Authenticated User'}
             </h4>
           </div>
@@ -76,9 +71,13 @@ export const AuthCard: React.FC = () => {
             type="button"
             onClick={handleSignOut}
             disabled={authLoading}
-            className="px-3 py-1.5 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 rounded-xl text-xs font-semibold hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors flex items-center gap-1.5"
+            className="h-10 px-3.5 bg-[#F7F5F0] dark:bg-[#151413] text-[#9E2A2B] dark:text-[#C94A4B] border border-[#E2DDD5] dark:border-[#2E2A26] rounded font-mono text-xs uppercase tracking-wider hover:border-[#9E2A2B] dark:hover:border-[#C94A4B] transition-colors flex items-center gap-1.5 shrink-0"
           >
-            {authLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <LogOut className="w-3.5 h-3.5" />}
+            {authLoading ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <LogOut className="w-3.5 h-3.5" />
+            )}
             <span>Sign Out</span>
           </button>
         </div>
@@ -87,19 +86,19 @@ export const AuthCard: React.FC = () => {
   }
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+    <div className="p-4 sm:p-5 rounded bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-3.5">
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div>
-          <h3 className="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
-            Account &amp; Cloud Sync
+          <h3 className="font-serif font-semibold text-base text-[#1F1D1A] dark:text-[#EDE8E1]">
+            Neon Auth Credentials
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Sign in with Neon Auth to sync your tasks across devices.
+          <p className="text-xs text-[#70685E] dark:text-[#8C8479] mt-0.5">
+            Sign in to synchronize your OnDeck ledger across devices.
           </p>
         </div>
 
         {/* Mode Switcher Tabs */}
-        <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 text-xs font-semibold">
+        <div className="flex bg-[#F7F5F0] dark:bg-[#151413] p-0.5 rounded border border-[#E2DDD5] dark:border-[#2E2A26] font-mono text-xs uppercase tracking-wider">
           <button
             type="button"
             onClick={() => {
@@ -107,10 +106,10 @@ export const AuthCard: React.FC = () => {
               setAuthError(null);
               setSuccessMessage(null);
             }}
-            className={`px-2.5 py-1 rounded-lg transition-all ${
+            className={`h-9 px-3 rounded-[2px] transition-colors ${
               mode === 'signin'
-                ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] font-semibold'
+                : 'text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]'
             }`}
           >
             Sign In
@@ -122,10 +121,10 @@ export const AuthCard: React.FC = () => {
               setAuthError(null);
               setSuccessMessage(null);
             }}
-            className={`px-2.5 py-1 rounded-lg transition-all ${
+            className={`h-9 px-3 rounded-[2px] transition-colors ${
               mode === 'signup'
-                ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] font-semibold'
+                : 'text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]'
             }`}
           >
             Register
@@ -133,25 +132,23 @@ export const AuthCard: React.FC = () => {
         </div>
       </div>
 
-      {/* Error and Success alerts */}
       {authError && (
-        <div className="p-2.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-xl text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
+        <div className="p-2.5 bg-[#F7F5F0] dark:bg-[#151413] border border-[#9E2A2B] dark:border-[#C94A4B] rounded text-[#9E2A2B] dark:text-[#C94A4B] font-mono text-xs tracking-wider flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{authError}</span>
         </div>
       )}
 
       {successMessage && (
-        <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 rounded-xl text-emerald-700 dark:text-emerald-300 text-xs flex items-center gap-2">
+        <div className="p-2.5 bg-[#F7F5F0] dark:bg-[#151413] border border-[#8B5E3C] dark:border-[#D4A373] rounded text-[#8B5E3C] dark:text-[#D4A373] font-mono text-xs tracking-wider flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{successMessage}</span>
         </div>
       )}
 
-      {/* Auth Form */}
       <form onSubmit={handleSubmit} className="space-y-3">
         <div>
-          <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+          <label className="block font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] mb-1">
             Email Address
           </label>
           <input
@@ -160,12 +157,12 @@ export const AuthCard: React.FC = () => {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
             required
-            className="w-full text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+            className="w-full h-11 text-sm bg-[#F7F5F0] dark:bg-[#151413] border border-[#E2DDD5] dark:border-[#2E2A26] rounded px-3 text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/50 focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#D4A373]"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+          <label className="block font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] mb-1">
             Password
           </label>
           <input
@@ -175,16 +172,16 @@ export const AuthCard: React.FC = () => {
             placeholder="Minimum 8 characters"
             required
             minLength={8}
-            className="w-full text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+            className="w-full h-11 text-sm bg-[#F7F5F0] dark:bg-[#151413] border border-[#E2DDD5] dark:border-[#2E2A26] rounded px-3 text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/50 focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#D4A373]"
           />
         </div>
 
         <button
           type="submit"
           disabled={authLoading}
-          className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors flex items-center justify-center gap-1.5"
+          className="w-full h-11 bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 disabled:opacity-50 font-mono text-xs font-semibold uppercase tracking-wider px-3.5 rounded transition-opacity flex items-center justify-center gap-1.5"
         >
-          {authLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+          {authLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
           <span>
             {authLoading
               ? 'Authenticating...'
