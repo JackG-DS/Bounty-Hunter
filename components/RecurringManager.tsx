@@ -160,7 +160,7 @@ export const RecurringManager: React.FC = () => {
 
       {/* Duplicate Warning Notice */}
       {warningNotice && (
-        <div className="p-3 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#9E2A2B] dark:border-[#C94A4B] rounded text-[#9E2A2B] dark:text-[#C94A4B] font-mono text-xs tracking-wider flex items-center justify-between animate-fade-in">
+        <div className="p-3 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#9E2A2B] dark:border-[#C94A4B] rounded-md text-[#9E2A2B] dark:text-[#C94A4B] font-mono text-xs tracking-wider flex items-center justify-between animate-fade-in">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{warningNotice}</span>
@@ -178,7 +178,7 @@ export const RecurringManager: React.FC = () => {
 
       {/* Success Notification Banner */}
       {addedNotice && (
-        <div className="p-3 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#8B5E3C] dark:border-[#D4A373] rounded text-[#8B5E3C] dark:text-[#D4A373] font-mono text-xs tracking-wider flex items-center justify-between animate-fade-in">
+        <div className="p-3 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#8B5E3C] dark:border-[#D4A373] rounded-md text-[#8B5E3C] dark:text-[#D4A373] font-mono text-xs tracking-wider flex items-center justify-between animate-fade-in">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{addedNotice}</span>
@@ -194,13 +194,12 @@ export const RecurringManager: React.FC = () => {
       )}
 
       {/* Creation Card */}
-      <div className="p-4 rounded bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-3.5">
+      <div className="p-4 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-3.5">
         <h3 className="font-mono tracking-widest uppercase text-xs font-semibold text-[#70685E] dark:text-[#8C8479]">
           New Recurring Template
         </h3>
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
-          {/* Title Input */}
           <div>
             <label className="block font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] mb-1.5">
               Task Title
@@ -210,11 +209,10 @@ export const RecurringManager: React.FC = () => {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Morning inbox triage, Weekly ledger review..."
-              className="w-full h-11 font-sans text-sm sm:text-[15px] bg-[#F7F5F0] dark:bg-[#151413] border border-[#E2DDD5] dark:border-[#2E2A26] rounded px-3 text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/60 dark:placeholder-[#8C8479]/60 focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#D4A373]"
+              className="w-full h-11 font-sans text-sm bg-[#F7F5F0] dark:bg-[#151413] border border-[#E2DDD5] dark:border-[#2E2A26] rounded-md px-3 text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/60 dark:placeholder-[#8C8479]/60 focus:outline-none focus:border-[#1F1D1A] dark:focus:border-[#EDE8E1]"
             />
           </div>
 
-          {/* Optional Details Toggle / Input */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <button
@@ -228,7 +226,7 @@ export const RecurringManager: React.FC = () => {
                     ? 'Hide Notes & Accent'
                     : notes.trim() || color !== 'default'
                     ? 'Edit Notes & Accent'
-                    : '+ Add Notes & Left Accent'}
+                    : '+ Add Notes & Accent'}
                 </span>
                 {showDetails ? (
                   <ChevronUp className="w-3.5 h-3.5" />
@@ -248,11 +246,11 @@ export const RecurringManager: React.FC = () => {
             </div>
 
             {showDetails && (
-              <div className="p-3 bg-[#F2EFE9]/50 dark:bg-[#181615] rounded border border-[#E2DDD5] dark:border-[#2E2A26] space-y-2.5 animate-fade-in">
+              <div className="p-3 bg-[#F2EFE9]/75 dark:bg-[#181615] rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] space-y-2.5 animate-fade-in">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] flex items-center gap-1">
                     <Palette className="w-3.5 h-3.5" />
-                    <span>Left Accent Rule</span>
+                    <span>ACCENT</span>
                   </span>
                   <div className="flex items-center gap-1.5">
                     {TASK_COLOR_PALETTE.map((p) => (
@@ -262,13 +260,13 @@ export const RecurringManager: React.FC = () => {
                         onClick={() => setColor(p.id)}
                         title={p.name}
                         aria-label={`Accent ${p.name}`}
-                        className={`w-6 h-6 rounded-[2px] flex items-center justify-center transition-all ${
+                        className={`w-6 h-6 rounded-full flex items-center justify-center transition-transform ${
                           color === p.id
-                            ? 'ring-1 ring-[#1F1D1A] dark:ring-[#EDE8E1] bg-[#FFFDF9] dark:bg-[#1E1C1A]'
-                            : 'hover:bg-[#FFFDF9]/60 dark:hover:bg-[#1E1C1A]/60'
+                            ? 'ring-1 ring-[#1F1D1A] dark:ring-[#EDE8E1] ring-offset-1 ring-offset-[#F2EFE9] dark:ring-offset-[#181615] scale-110'
+                            : 'opacity-80 hover:opacity-100'
                         }`}
                       >
-                        <span className={`w-3.5 h-3.5 rounded-[2px] ${p.bgClass}`} />
+                        <span className={`w-4 h-4 rounded-full ${p.bgClass}`} />
                       </button>
                     ))}
                   </div>
@@ -279,13 +277,12 @@ export const RecurringManager: React.FC = () => {
                   onChange={(e) => setNotes(e.target.value)}
                   rows={2}
                   placeholder="Add sub-items, checklist items, or context..."
-                  className="w-full text-xs font-mono bg-[#FFFDF9] dark:bg-[#151413] border border-[#E2DDD5] dark:border-[#2E2A26] rounded p-2.5 text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/60 focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#D4A373] leading-relaxed resize-y"
+                  className="w-full text-xs font-mono bg-[#FFFDF9] dark:bg-[#151413] border border-[#E2DDD5] dark:border-[#2E2A26] rounded-md p-2.5 text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/60 focus:outline-none focus:border-[#1F1D1A] dark:focus:border-[#EDE8E1] leading-relaxed resize-y"
                 />
               </div>
             )}
           </div>
 
-          {/* Frequency Selector */}
           <div>
             <label className="block font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] mb-1.5">
               Cadence
@@ -296,7 +293,7 @@ export const RecurringManager: React.FC = () => {
                   key={item}
                   type="button"
                   onClick={() => setMode(item)}
-                  className={`h-10 px-3 rounded border font-mono text-xs tracking-wider uppercase transition-colors ${
+                  className={`h-10 px-3 rounded-md border font-mono text-xs tracking-wider uppercase transition-colors ${
                     mode === item
                       ? 'border-[#1F1D1A] dark:border-[#EDE8E1] bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] font-semibold'
                       : 'border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]'
@@ -308,9 +305,8 @@ export const RecurringManager: React.FC = () => {
             </div>
           </div>
 
-          {/* Weekly Day of Week Picker */}
           {mode === 'weekly' && (
-            <div className="p-3 bg-[#F7F5F0] dark:bg-[#151413] rounded border border-[#E2DDD5] dark:border-[#2E2A26] space-y-2 animate-fade-in">
+            <div className="p-3 bg-[#F7F5F0] dark:bg-[#151413] rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] space-y-2 animate-fade-in">
               <label className="block font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479]">
                 Day of Week
               </label>
@@ -320,7 +316,7 @@ export const RecurringManager: React.FC = () => {
                     key={d.value}
                     type="button"
                     onClick={() => setSelectedDow(d.value)}
-                    className={`h-10 font-mono text-xs tracking-wider uppercase rounded transition-colors ${
+                    className={`h-10 font-mono text-xs tracking-wider uppercase rounded-md transition-colors ${
                       selectedDow === d.value
                         ? 'bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] font-semibold'
                         : 'bg-[#FFFDF9] dark:bg-[#1E1C1A] text-[#70685E] dark:text-[#8C8479] border border-[#E2DDD5] dark:border-[#2E2A26] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]'
@@ -333,11 +329,10 @@ export const RecurringManager: React.FC = () => {
             </div>
           )}
 
-          {/* Submit Button */}
           <button
             type="submit"
             disabled={!title.trim()}
-            className="w-full h-11 bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 disabled:opacity-35 font-mono text-xs font-semibold uppercase tracking-wider px-4 rounded transition-opacity"
+            className="w-full h-11 bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 disabled:opacity-40 font-mono text-xs font-semibold uppercase tracking-wider px-4 rounded-md transition-opacity"
           >
             {mode === 'once'
               ? 'Add to Today Immediately'
@@ -349,18 +344,18 @@ export const RecurringManager: React.FC = () => {
       </div>
 
       {/* Active Recurring Templates List */}
-      <div className="space-y-2.5">
-        <div className="flex items-center justify-between">
-          <h3 className="font-mono tracking-widest uppercase text-xs font-semibold text-[#70685E] dark:text-[#8C8479]">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between pb-2 border-b border-[#E2DDD5] dark:border-[#2E2A26]">
+          <h3 className="font-serif font-semibold text-base uppercase tracking-tight text-[#1F1D1A] dark:text-[#EDE8E1]">
             Active Templates ({recurringTasks.length})
           </h3>
           <span className="font-mono text-[11px] tracking-wider text-[#70685E] dark:text-[#8C8479]">
-            AUTO-POSTED ON ROLLOVER
+            AUTO-POSTED
           </span>
         </div>
 
         {recurringTasks.length === 0 ? (
-          <div className="text-center py-10 px-4 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A]">
+          <div className="text-center py-10 px-4 rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A]">
             <h4 className="font-serif font-semibold text-[#1F1D1A] dark:text-[#EDE8E1] text-base">
               No Recurring Templates
             </h4>
@@ -369,7 +364,7 @@ export const RecurringManager: React.FC = () => {
             </p>
           </div>
         ) : (
-          <div className="rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] divide-y divide-[#E2DDD5] dark:divide-[#2E2A26] overflow-hidden">
+          <div className="space-y-2">
             {recurringTasks.map((task) => {
               const isPushing = pushingTaskId === task.id;
               const isRecentlyPushed = Boolean(recentlyPushedIds[task.id]);
@@ -382,12 +377,14 @@ export const RecurringManager: React.FC = () => {
               return (
                 <div
                   key={task.id}
-                  className={`bg-[#FFFDF9] dark:bg-[#1E1C1A] transition-colors ${accent.borderLeft}`}
+                  className="relative rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] overflow-hidden transition-colors"
                 >
-                  <div className="flex items-center justify-between gap-2.5 px-3.5 py-2.5">
+                  <div className={`absolute left-0 top-0 bottom-0 w-[3px] ${accent.barClass}`} />
+
+                  <div className="flex items-center justify-between gap-2.5 pl-3.5 pr-2.5 py-2.5">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline gap-2 flex-wrap">
-                        <p className="font-sans text-sm sm:text-[15px] text-[#1F1D1A] dark:text-[#EDE8E1] break-words">
+                        <p className="font-sans font-medium text-[15px] text-[#1F1D1A] dark:text-[#EDE8E1] break-words">
                           {task.title}
                         </p>
                         <span className="font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373]">
@@ -398,7 +395,7 @@ export const RecurringManager: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => toggleExpand(task.id)}
-                            className="inline-flex items-center gap-1 font-mono text-[10px] tracking-wider uppercase px-1.5 py-0.5 rounded-[2px] border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#70685E] dark:text-[#8C8479]"
+                            className="inline-flex items-center gap-1 font-mono text-[10px] tracking-wider uppercase px-1.5 py-0.5 rounded-[4px] border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#70685E] dark:text-[#8C8479]"
                           >
                             <FileText className="w-2.5 h-2.5" />
                             <span>Notes</span>
@@ -418,7 +415,7 @@ export const RecurringManager: React.FC = () => {
                         type="button"
                         onClick={() => toggleExpand(task.id)}
                         aria-label={isExpanded ? 'Collapse details' : 'Expand details'}
-                        className="w-9 h-10 flex items-center justify-center rounded text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] transition-colors"
+                        className="w-9 h-10 flex items-center justify-center rounded-md text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] transition-colors"
                         title={isExpanded ? 'Collapse notes' : 'View / edit notes & accent'}
                       >
                         {isExpanded ? (
@@ -432,10 +429,10 @@ export const RecurringManager: React.FC = () => {
                         type="button"
                         onClick={() => handlePushToToday(task)}
                         disabled={isPushing}
-                        className={`h-10 inline-flex items-center gap-1 font-mono text-[11px] tracking-wider uppercase px-2.5 rounded border transition-colors ${
+                        className={`h-10 inline-flex items-center gap-1 font-mono text-[11px] tracking-wider uppercase px-2.5 rounded-md border transition-colors ${
                           isRecentlyPushed
                             ? 'border-[#8B5E3C] dark:border-[#D4A373] text-[#8B5E3C] dark:text-[#D4A373] bg-[#F7F5F0] dark:bg-[#151413]'
-                            : 'border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#1F1D1A] dark:text-[#EDE8E1] hover:border-[#8B5E3C] dark:hover:border-[#D4A373]'
+                            : 'border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#1F1D1A] dark:text-[#EDE8E1] hover:border-[#1F1D1A] dark:hover:border-[#EDE8E1]'
                         }`}
                         aria-label={`Add ${task.title} to Today`}
                       >
@@ -452,7 +449,7 @@ export const RecurringManager: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => deleteRecurringTask(task.id)}
-                        className="w-9 h-10 flex items-center justify-center text-[#70685E] dark:text-[#8C8479] hover:text-[#9E2A2B] dark:hover:text-[#C94A4B] rounded transition-colors"
+                        className="w-9 h-10 flex items-center justify-center text-[#70685E] dark:text-[#8C8479] hover:text-[#9E2A2B] dark:hover:text-[#C94A4B] rounded-md transition-colors"
                         aria-label={`Delete recurring task ${task.title}`}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -461,13 +458,13 @@ export const RecurringManager: React.FC = () => {
                   </div>
 
                   {isExpanded && (
-                    <div className="px-4 py-3 bg-[#F2EFE9]/50 dark:bg-[#181615] border-t border-[#E2DDD5] dark:border-[#2E2A26] animate-fade-in space-y-2.5">
+                    <div className="px-4 py-3 bg-[#F2EFE9]/75 dark:bg-[#181615] border-t border-[#E2DDD5] dark:border-[#2E2A26] animate-fade-in space-y-2.5">
                       {isEditingNotes ? (
                         <div className="space-y-2.5">
                           <div className="flex items-center justify-between gap-2 flex-wrap">
                             <span className="font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] flex items-center gap-1">
                               <Palette className="w-3 h-3" />
-                              <span>Left Accent Rule</span>
+                              <span>ACCENT</span>
                             </span>
                             <div className="flex items-center gap-1.5">
                               {TASK_COLOR_PALETTE.map((p) => (
@@ -477,13 +474,13 @@ export const RecurringManager: React.FC = () => {
                                   onClick={() => setEditColorValue(p.id)}
                                   title={p.name}
                                   aria-label={`Accent ${p.name}`}
-                                  className={`w-6 h-6 rounded-[2px] flex items-center justify-center transition-all ${
+                                  className={`w-6 h-6 rounded-full flex items-center justify-center transition-transform ${
                                     editColorValue === p.id
-                                      ? 'ring-1 ring-[#1F1D1A] dark:ring-[#EDE8E1] bg-[#FFFDF9] dark:bg-[#1E1C1A]'
-                                      : 'hover:bg-[#FFFDF9]/60 dark:hover:bg-[#1E1C1A]/60'
+                                      ? 'ring-1 ring-[#1F1D1A] dark:ring-[#EDE8E1] ring-offset-1 ring-offset-[#F2EFE9] dark:ring-offset-[#181615] scale-110'
+                                      : 'opacity-80 hover:opacity-100'
                                   }`}
                                 >
-                                  <span className={`w-3.5 h-3.5 rounded-[2px] ${p.bgClass}`} />
+                                  <span className={`w-4 h-4 rounded-full ${p.bgClass}`} />
                                 </button>
                               ))}
                             </div>
@@ -495,21 +492,21 @@ export const RecurringManager: React.FC = () => {
                             onChange={(e) => setEditNotesValue(e.target.value)}
                             rows={3}
                             placeholder="Add recurring notes or checklist items..."
-                            className="w-full bg-[#FFFDF9] dark:bg-[#151413] p-2.5 rounded text-xs font-mono border border-[#E2DDD5] dark:border-[#2E2A26] text-[#1F1D1A] dark:text-[#EDE8E1] focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#D4A373] leading-relaxed resize-y"
+                            className="w-full bg-[#FFFDF9] dark:bg-[#151413] p-2.5 rounded-md text-xs font-mono border border-[#E2DDD5] dark:border-[#2E2A26] text-[#1F1D1A] dark:text-[#EDE8E1] focus:outline-none focus:border-[#1F1D1A] dark:focus:border-[#EDE8E1] leading-relaxed resize-y"
                           />
 
                           <div className="flex items-center justify-end gap-2">
                             <button
                               type="button"
                               onClick={() => setEditingNotesId(null)}
-                              className="h-10 px-3 font-mono text-xs uppercase tracking-wider rounded border border-[#E2DDD5] dark:border-[#2E2A26] text-[#70685E] dark:text-[#8C8479]"
+                              className="h-10 px-3 font-mono text-xs uppercase tracking-wider rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] text-[#70685E] dark:text-[#8C8479]"
                             >
                               Cancel
                             </button>
                             <button
                               type="button"
                               onClick={() => saveEditedNotes(task.id)}
-                              className="h-10 bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 font-mono text-xs font-semibold uppercase tracking-wider px-3.5 rounded flex items-center gap-1.5"
+                              className="h-10 bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 font-mono text-xs font-semibold uppercase tracking-wider px-3.5 rounded-md flex items-center gap-1.5"
                             >
                               <Save className="w-3.5 h-3.5" />
                               <span>Save</span>
@@ -521,7 +518,7 @@ export const RecurringManager: React.FC = () => {
                           {hasNotes ? (
                             <div
                               onClick={() => startEditNotes(task)}
-                              className="cursor-pointer bg-[#FFFDF9] dark:bg-[#151413] p-3 rounded text-xs font-mono text-[#1F1D1A] dark:text-[#EDE8E1] border border-[#E2DDD5] dark:border-[#2E2A26] hover:border-[#8B5E3C] dark:hover:border-[#D4A373] transition-colors"
+                              className="cursor-pointer bg-[#FFFDF9] dark:bg-[#151413] p-3 rounded-md text-xs font-mono text-[#1F1D1A] dark:text-[#EDE8E1] border border-[#E2DDD5] dark:border-[#2E2A26] hover:border-[#70685E] dark:hover:border-[#8C8479] transition-colors"
                               title="Click to edit notes"
                             >
                               <div className="whitespace-pre-wrap leading-relaxed">
@@ -537,7 +534,7 @@ export const RecurringManager: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => startEditNotes(task)}
-                              className="w-full min-h-[40px] bg-[#FFFDF9] dark:bg-[#151413] p-2.5 rounded text-xs font-mono tracking-wider text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] border border-[#E2DDD5] dark:border-[#2E2A26] transition-colors flex items-center justify-center gap-1.5"
+                              className="w-full min-h-[40px] bg-[#FFFDF9] dark:bg-[#151413] p-2.5 rounded-md text-xs font-mono tracking-wider text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] border border-[#E2DDD5] dark:border-[#2E2A26] transition-colors flex items-center justify-center gap-1.5"
                             >
                               <Plus className="w-3.5 h-3.5" />
                               <span>Add template notes or accent color</span>

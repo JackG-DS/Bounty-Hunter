@@ -225,7 +225,7 @@ export const INITIAL_RECURRING_TASKS = (userId: string): RecurringTask[] => [
 ];
 
 export const DEFAULT_SETTINGS: UserSettings = {
-  theme: 'system',
+  theme: 'light',
   confettiEnabled: true,
   soundEnabled: true,
   lastActiveDate: getTodayDateString(),

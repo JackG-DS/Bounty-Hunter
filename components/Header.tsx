@@ -25,9 +25,9 @@ export const Header: React.FC = () => {
   const totalCount = todaysTasks.length;
 
   const toggleTheme = () => {
-    if (settings.theme === 'system') updateSettings({ theme: 'light' });
-    else if (settings.theme === 'light') updateSettings({ theme: 'dark' });
-    else updateSettings({ theme: 'system' });
+    if (settings.theme === 'light') updateSettings({ theme: 'dark' });
+    else if (settings.theme === 'dark') updateSettings({ theme: 'system' });
+    else updateSettings({ theme: 'light' });
   };
 
   const getThemeIcon = () => {
@@ -38,17 +38,18 @@ export const Header: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-30 bg-[#F7F5F0] dark:bg-[#151413] border-b border-[#E2DDD5] dark:border-[#2E2A26] transition-colors">
-      <div className="max-w-xl mx-auto px-4 pt-4 pb-3.5 space-y-3">
+      <div className="max-w-xl mx-auto px-4 pt-3.5 pb-3 space-y-2.5">
         {/* Top Masthead Row */}
         <div className="flex items-start justify-between gap-2">
           {/* Masthead Title & Date */}
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[#8B5E3C] dark:text-[#D4A373] shrink-0" />
-              <h1 className="font-serif tracking-tight font-semibold text-2xl text-[#1F1D1A] dark:text-[#EDE8E1] leading-none">
+              <BookOpen className="w-5 h-5 text-[#1F1D1A] dark:text-[#EDE8E1] shrink-0" />
+              <h1 className="font-serif tracking-tight font-bold text-[26px] text-[#1F1D1A] dark:text-[#EDE8E1] leading-none">
                 OnDeck
               </h1>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#70685E] dark:text-[#8C8479] border border-[#E2DDD5] dark:border-[#2E2A26] px-1.5 py-0.5 rounded-[2px] leading-none">
+              <span className="h-4 w-px bg-[#E2DDD5] dark:bg-[#2E2A26] shrink-0" />
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#70685E] dark:text-[#8C8479] leading-none">
                 LEDGER
               </span>
             </div>
@@ -59,12 +60,11 @@ export const Header: React.FC = () => {
 
           {/* Right Controls & Running Total Ledger Badge */}
           <div className="flex items-center gap-1.5 shrink-0">
-            {/* User Profile Pill if Authenticated */}
             {authUser.isAuthenticated && (
               <button
                 type="button"
                 onClick={() => setActiveTab('settings')}
-                className="hidden sm:flex items-center gap-1.5 h-10 px-2.5 rounded bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] hover:border-[#70685E] dark:hover:border-[#8C8479] font-mono text-xs tracking-wider max-w-[120px] truncate transition-colors"
+                className="hidden sm:flex items-center gap-1.5 h-10 px-2.5 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] hover:border-[#70685E] dark:hover:border-[#8C8479] font-mono text-xs tracking-wider max-w-[120px] truncate transition-colors"
                 title={`Signed in as ${authUser.email}`}
               >
                 <User className="w-3.5 h-3.5 shrink-0" />
@@ -76,14 +76,11 @@ export const Header: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('history')}
-              className="h-10 px-2.5 sm:px-3 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] hover:border-[#8B5E3C] dark:hover:border-[#D4A373] transition-colors flex items-center gap-1.5 whitespace-nowrap"
+              className="h-10 px-2.5 sm:px-3 rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] hover:border-[#8B5E3C] dark:hover:border-[#D4A373] transition-colors flex items-center gap-1.5 whitespace-nowrap"
               title={`Weekly Bounty Pool (${currentWeekRangeLabel}): $${currentWeekBountyPool.toLocaleString()} — Resets End of Day Sunday`}
             >
-              <span className="font-mono text-[10px] tracking-widest uppercase text-[#70685E] dark:text-[#8C8479] hidden xs:inline">
-                BOUNTY
-              </span>
-              <span className="font-mono text-xs font-semibold text-[#8B5E3C] dark:text-[#D4A373] tracking-wider">
-                ${currentWeekBountyPool.toLocaleString()}
+              <span className="font-mono text-[11px] tracking-wider uppercase text-[#8B5E3C] dark:text-[#D4A373] font-semibold">
+                BOUNTY ${currentWeekBountyPool.toLocaleString()}
               </span>
             </button>
 
@@ -92,7 +89,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => refreshTasks()}
               disabled={isSyncing}
-              className={`w-10 h-10 rounded font-mono text-xs transition-colors border flex items-center justify-center shrink-0 ${
+              className={`w-10 h-10 rounded-md font-mono text-xs transition-colors border flex items-center justify-center shrink-0 ${
                 isSyncing
                   ? 'bg-[#FFFDF9] dark:bg-[#1E1C1A] text-[#8B5E3C] dark:text-[#D4A373] border-[#E2DDD5] dark:border-[#2E2A26] cursor-wait'
                   : syncStatus === 'error'
@@ -109,8 +106,8 @@ export const Header: React.FC = () => {
             <button
               type="button"
               onClick={toggleTheme}
-              className="w-10 h-10 rounded bg-[#FFFDF9] dark:bg-[#1E1C1A] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] hover:border-[#70685E] dark:hover:border-[#8C8479] border border-[#E2DDD5] dark:border-[#2E2A26] transition-colors flex items-center justify-center shrink-0"
-              title={`Current theme: ${settings.theme}. Click to cycle.`}
+              className="w-10 h-10 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1] hover:border-[#70685E] dark:hover:border-[#8C8479] border border-[#E2DDD5] dark:border-[#2E2A26] transition-colors flex items-center justify-center shrink-0"
+              title={`Theme: ${settings.theme}. Click to switch.`}
               aria-label="Toggle theme"
             >
               {getThemeIcon()}
@@ -118,7 +115,7 @@ export const Header: React.FC = () => {
           </div>
         </div>
 
-        {/* Hairline Progress Rule */}
+        {/* Hairline 3px Progress Track */}
         {totalCount > 0 && (
           <div className="space-y-1.5">
             <div className="flex items-center justify-between font-mono text-[11px] tracking-wider text-[#70685E] dark:text-[#8C8479]">
@@ -129,7 +126,7 @@ export const Header: React.FC = () => {
                 {todaysCompletionPercentage}%
               </span>
             </div>
-            <div className="w-full h-[2px] bg-[#E2DDD5] dark:bg-[#2E2A26] overflow-hidden">
+            <div className="w-full h-[3px] bg-[#E2DDD5] dark:bg-[#2E2A26] overflow-hidden">
               <div
                 className="h-full bg-[#8B5E3C] dark:bg-[#D4A373] transition-all duration-300 ease-out"
                 style={{ width: `${todaysCompletionPercentage}%` }}

@@ -150,7 +150,7 @@ create table if not exists public.user_settings (
       <AuthCard />
 
       {/* Neon Cloud Sync Config Card */}
-      <div className="p-4 sm:p-5 rounded bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-4">
+      <div className="p-4 sm:p-5 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div>
             <h3 className="font-serif font-semibold text-base text-[#1F1D1A] dark:text-[#EDE8E1]">
@@ -281,7 +281,7 @@ create table if not exists public.user_settings (
       </div>
 
       {/* App Preferences */}
-      <div className="p-4 sm:p-5 rounded bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-1">
+      <div className="p-4 sm:p-5 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-1">
         <h3 className="font-mono tracking-widest uppercase text-xs font-semibold text-[#70685E] dark:text-[#8C8479] pb-2">
           Ledger Preferences &amp; Rollover
         </h3>
@@ -352,7 +352,7 @@ create table if not exists public.user_settings (
       </div>
 
       {/* Data Management */}
-      <div className="p-4 sm:p-5 rounded bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-3">
+      <div className="p-4 sm:p-5 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-3">
         <h3 className="font-mono tracking-widest uppercase text-xs font-semibold text-[#70685E] dark:text-[#8C8479]">
           Records &amp; Local Storage
         </h3>

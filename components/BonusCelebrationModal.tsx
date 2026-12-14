@@ -15,8 +15,8 @@ export const BonusCelebrationModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#151413]/75 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-sm bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] rounded p-6 text-center space-y-4 animate-scale-up">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#151413]/70 backdrop-blur-sm animate-fade-in">
+      <div className="relative w-full max-w-sm bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] rounded-md p-6 text-center space-y-4 animate-scale-up">
         <div className="space-y-1.5">
           <div className="font-mono text-[10px] tracking-widest uppercase font-semibold text-[#8B5E3C] dark:text-[#D4A373]">
             ON DECK BONUS DRAWN

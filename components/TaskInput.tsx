@@ -2,10 +2,8 @@
 
 import React, { useState } from 'react';
 import {
-  FileText,
+  SlidersHorizontal,
   X,
-  ChevronDown,
-  ChevronUp,
   Palette,
   AlertCircle,
   CheckCircle2,
@@ -14,10 +12,10 @@ import { useTaskContext } from '@/context/TaskContext';
 import { TaskColor } from '@/lib/types';
 
 export const TASK_COLOR_PALETTE: { id: TaskColor; name: string; bgClass: string }[] = [
-  { id: 'default', name: 'Default', bgClass: 'bg-[#70685E]/40 dark:bg-[#8C8479]/40' },
+  { id: 'default', name: 'Default', bgClass: 'bg-[#70685E]/50 dark:bg-[#8C8479]/50' },
   { id: 'red', name: 'Crimson', bgClass: 'bg-[#9E2A2B] dark:bg-[#C94A4B]' },
   { id: 'orange', name: 'Rust', bgClass: 'bg-[#B85D3B] dark:bg-[#D47A55]' },
-  { id: 'amber', name: 'Brass', bgClass: 'bg-[#8B5E3C] dark:bg-[#D4A373]' },
+  { id: 'amber', name: 'Saddle', bgClass: 'bg-[#8B5E3C] dark:bg-[#D4A373]' },
   { id: 'emerald', name: 'Sage', bgClass: 'bg-[#4A6B53] dark:bg-[#6B9075]' },
   { id: 'blue', name: 'Slate', bgClass: 'bg-[#4A6278] dark:bg-[#6C8CA8]' },
   { id: 'purple', name: 'Plum', bgClass: 'bg-[#6E536E] dark:bg-[#967596]' },
@@ -74,17 +72,17 @@ export const TaskInput: React.FC = () => {
   };
 
   return (
-    <section aria-label="New task entry" className="space-y-2.5">
-      {/* Editorial Underlined Mode Tabs + Decay Rate */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-5">
+    <section aria-label="Task creation" className="space-y-2.5">
+      {/* Segmented Pill Switcher + Decay Caption */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="inline-flex border border-[#E2DDD5] dark:border-[#2E2A26] rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] p-0.5">
           <button
             type="button"
             onClick={() => setTargetDateMode('today')}
-            className={`min-h-[36px] pb-1 font-mono text-xs tracking-wider uppercase border-b-2 transition-colors ${
+            className={`min-h-[34px] px-3 rounded-[4px] font-mono text-xs tracking-wider transition-colors ${
               targetDateMode === 'today'
-                ? 'border-[#8B5E3C] dark:border-[#D4A373] text-[#1F1D1A] dark:text-[#EDE8E1] font-semibold'
-                : 'border-transparent text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]'
+                ? 'bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] font-semibold'
+                : 'text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]'
             }`}
           >
             Today
@@ -92,10 +90,10 @@ export const TaskInput: React.FC = () => {
           <button
             type="button"
             onClick={() => setTargetDateMode('tomorrow')}
-            className={`min-h-[36px] pb-1 font-mono text-xs tracking-wider uppercase border-b-2 transition-colors ${
+            className={`min-h-[34px] px-3 rounded-[4px] font-mono text-xs tracking-wider transition-colors ${
               targetDateMode === 'tomorrow'
-                ? 'border-[#8B5E3C] dark:border-[#D4A373] text-[#1F1D1A] dark:text-[#EDE8E1] font-semibold'
-                : 'border-transparent text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]'
+                ? 'bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] font-semibold'
+                : 'text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]'
             }`}
           >
             Tomorrow
@@ -111,7 +109,7 @@ export const TaskInput: React.FC = () => {
 
       {/* Duplicate Warning Notice */}
       {warningMessage && (
-        <div className="p-3 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#9E2A2B] dark:border-[#C94A4B] rounded text-[#9E2A2B] dark:text-[#C94A4B] font-mono text-xs tracking-wider flex items-center justify-between gap-2 animate-fade-in">
+        <div className="p-3 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#9E2A2B] dark:border-[#C94A4B] rounded-md text-[#9E2A2B] dark:text-[#C94A4B] font-mono text-xs tracking-wider flex items-center justify-between gap-2 animate-fade-in">
           <div className="flex items-center gap-2 min-w-0">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span className="break-words">{warningMessage}</span>
@@ -129,7 +127,7 @@ export const TaskInput: React.FC = () => {
 
       {/* Success Feedback for Tomorrow */}
       {successMessage && (
-        <div className="p-3 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#8B5E3C] dark:border-[#D4A373] rounded text-[#8B5E3C] dark:text-[#D4A373] font-mono text-xs tracking-wider flex items-center justify-between gap-2 animate-fade-in">
+        <div className="p-3 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#8B5E3C] dark:border-[#D4A373] rounded-md text-[#8B5E3C] dark:text-[#D4A373] font-mono text-xs tracking-wider flex items-center justify-between gap-2 animate-fade-in">
           <div className="flex items-center gap-2 min-w-0">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span className="break-words">{successMessage}</span>
@@ -145,13 +143,12 @@ export const TaskInput: React.FC = () => {
         </div>
       )}
 
-      {/* Docked Single-Row Task + Bounty Command Bar */}
+      {/* Integrated Single-Row Task Input Bar */}
       <form
         onSubmit={handleSubmit}
-        className="bg-[#FFFDF9] dark:bg-[#1E1C1A] rounded border border-[#E2DDD5] dark:border-[#2E2A26] focus-within:border-[#8B5E3C] dark:focus-within:border-[#D4A373] transition-colors overflow-hidden"
+        className="bg-[#FFFDF9] dark:bg-[#1E1C1A] rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] focus-within:border-[#1F1D1A] dark:focus-within:border-[#EDE8E1] transition-colors overflow-hidden"
       >
-        <div className="flex items-center min-h-[48px]">
-          {/* Task Title Input */}
+        <div className="flex items-center h-12">
           <input
             type="text"
             value={title}
@@ -161,15 +158,13 @@ export const TaskInput: React.FC = () => {
                 ? 'Add a task for today...'
                 : 'Add a task for tomorrow...'
             }
-            className="flex-1 min-w-0 h-12 bg-transparent text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/70 dark:placeholder-[#8C8479]/70 font-sans text-sm sm:text-[15px] px-3.5 focus:outline-none"
+            className="flex-1 min-w-0 h-full bg-transparent text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/70 dark:placeholder-[#8C8479]/70 font-sans text-sm px-3.5 focus:outline-none"
           />
 
-          {/* Vertical Hairline Divider */}
-          <div className="w-px h-6 bg-[#E2DDD5] dark:bg-[#2E2A26] shrink-0" />
+          <span className="h-6 w-px bg-[#E2DDD5] dark:bg-[#2E2A26] shrink-0" />
 
-          {/* Integrated Tabular Currency Bounty Field */}
           <div
-            className="flex items-center px-2.5 shrink-0 h-12"
+            className="flex items-center px-2.5 shrink-0 h-full"
             title="Starting bounty amount ($)"
           >
             <span className="font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] select-none">
@@ -182,49 +177,41 @@ export const TaskInput: React.FC = () => {
               value={bountyInput}
               onChange={(e) => setBountyInput(e.target.value)}
               aria-label="Bounty reward amount"
-              className="w-12 bg-transparent font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] placeholder-[#70685E]/50 focus:outline-none text-right px-0.5 py-1"
+              className="w-11 bg-transparent font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] placeholder-[#70685E]/50 focus:outline-none text-right p-0"
             />
           </div>
 
-          {/* Toggle Details / Notes Drawer Button (40px+ target) */}
           <button
             type="button"
             onClick={() => setShowDetails(!showDetails)}
             title={showDetails ? 'Hide notes & accent' : 'Add notes or category accent'}
             aria-label={showDetails ? 'Hide notes and accent' : 'Add notes or category accent'}
-            className={`w-11 h-12 border-l border-[#E2DDD5] dark:border-[#2E2A26] transition-colors shrink-0 flex items-center justify-center gap-0.5 ${
+            className={`w-10 h-12 flex items-center justify-center transition-colors shrink-0 ${
               showDetails || notes.trim() || color !== 'default'
-                ? 'bg-[#F2EFE9]/70 dark:bg-[#181615] text-[#8B5E3C] dark:text-[#D4A373]'
+                ? 'bg-[#F2EFE9]/75 dark:bg-[#181615] text-[#8B5E3C] dark:text-[#D4A373]'
                 : 'text-[#70685E] dark:text-[#8C8479] hover:text-[#1F1D1A] dark:hover:text-[#EDE8E1]'
             }`}
           >
-            <FileText className="w-4 h-4" />
-            {showDetails ? (
-              <ChevronUp className="w-3 h-3" />
-            ) : (
-              <ChevronDown className="w-3 h-3" />
-            )}
+            <SlidersHorizontal className="w-4 h-4" />
           </button>
 
-          {/* Submit Button: High-Contrast Solid Ink CTA */}
           <button
             type="submit"
             disabled={!title.trim()}
             aria-label={targetDateMode === 'today' ? 'Add task to today' : 'Add task to tomorrow'}
-            className="h-12 px-4 sm:px-5 bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 disabled:opacity-35 font-mono text-xs font-semibold uppercase tracking-wider transition-opacity shrink-0"
+            className="h-full px-4 sm:px-5 bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413] hover:opacity-90 disabled:opacity-40 font-mono text-xs font-semibold tracking-wider transition-opacity shrink-0"
           >
             Add
           </button>
         </div>
 
-        {/* Recessed Expandable Details: Notes & Color Accent */}
+        {/* Recessed Parchment Notes & Circular Accent Drawer */}
         {showDetails && (
-          <div className="p-3.5 bg-[#F2EFE9]/50 dark:bg-[#181615] border-t border-[#E2DDD5] dark:border-[#2E2A26] animate-fade-in space-y-3">
-            {/* Category Accent Swatches */}
+          <div className="px-4 py-3 bg-[#F2EFE9]/75 dark:bg-[#181615] border-t border-[#E2DDD5] dark:border-[#2E2A26] animate-fade-in space-y-3">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479] flex items-center gap-1.5">
                 <Palette className="w-3.5 h-3.5" />
-                <span>Left Accent Rule</span>
+                <span>ACCENT</span>
               </span>
               <div className="flex items-center gap-1.5">
                 {TASK_COLOR_PALETTE.map((p) => (
@@ -234,22 +221,21 @@ export const TaskInput: React.FC = () => {
                     onClick={() => setColor(p.id)}
                     title={p.name}
                     aria-label={`Accent ${p.name}`}
-                    className={`w-6 h-6 rounded-[2px] transition-all flex items-center justify-center ${
+                    className={`w-6 h-6 rounded-full flex items-center justify-center transition-transform ${
                       color === p.id
-                        ? 'ring-1 ring-[#1F1D1A] dark:ring-[#EDE8E1] bg-[#FFFDF9] dark:bg-[#1E1C1A]'
-                        : 'hover:bg-[#FFFDF9]/60 dark:hover:bg-[#1E1C1A]/60'
+                        ? 'ring-1 ring-[#1F1D1A] dark:ring-[#EDE8E1] ring-offset-1 ring-offset-[#F2EFE9] dark:ring-offset-[#181615] scale-110'
+                        : 'opacity-80 hover:opacity-100'
                     }`}
                   >
-                    <span className={`w-3.5 h-3.5 rounded-[2px] ${p.bgClass}`} />
+                    <span className={`w-4 h-4 rounded-full ${p.bgClass}`} />
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Notes Input */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between font-mono text-[11px] tracking-wider uppercase text-[#70685E] dark:text-[#8C8479]">
-                <span>Ledger Notes &amp; Sub-items</span>
+                <span>Notes &amp; Checklist</span>
                 {notes && (
                   <button
                     type="button"
@@ -265,8 +251,8 @@ export const TaskInput: React.FC = () => {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 rows={2}
-                placeholder="Add context, checklist items, or links..."
-                className="w-full bg-[#FFFDF9] dark:bg-[#151413] p-2.5 rounded-[4px] text-xs font-mono border border-[#E2DDD5] dark:border-[#2E2A26] text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/60 dark:placeholder-[#8C8479]/60 focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#D4A373] leading-relaxed resize-y"
+                placeholder="Add particulars, checklist items, or context..."
+                className="w-full bg-[#FFFDF9] dark:bg-[#151413] p-2.5 rounded-md text-xs font-mono border border-[#E2DDD5] dark:border-[#2E2A26] text-[#1F1D1A] dark:text-[#EDE8E1] placeholder-[#70685E]/60 dark:placeholder-[#8C8479]/60 focus:outline-none focus:border-[#1F1D1A] dark:focus:border-[#EDE8E1] leading-relaxed resize-y"
               />
             </div>
           </div>

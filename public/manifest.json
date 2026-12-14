@@ -4,8 +4,8 @@
   "description": "A modern daily to-do list app with an On Deck queue and automatic daily rollover.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#F7F5F0",
+  "theme_color": "#F7F5F0",
   "orientation": "portrait-primary",
   "icons": [
     {

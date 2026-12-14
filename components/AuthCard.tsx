@@ -56,7 +56,7 @@ export const AuthCard: React.FC = () => {
 
   if (authUser.isAuthenticated) {
     return (
-      <div className="p-4 rounded bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26]">
+      <div className="p-4 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26]">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="font-mono text-[10px] tracking-widest uppercase text-[#8B5E3C] dark:text-[#D4A373] font-semibold">
@@ -86,7 +86,7 @@ export const AuthCard: React.FC = () => {
   }
 
   return (
-    <div className="p-4 sm:p-5 rounded bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-3.5">
+    <div className="p-4 sm:p-5 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-3.5">
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div>
           <h3 className="font-serif font-semibold text-base text-[#1F1D1A] dark:text-[#EDE8E1]">

@@ -61,7 +61,7 @@ export const PWAInstallBanner: React.FC = () => {
 
   return (
     <>
-      <div className="p-3.5 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] rounded flex items-center justify-between gap-2 animate-fade-in">
+      <div className="p-3.5 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] rounded-md flex items-center justify-between gap-2 animate-fade-in">
         <div className="min-w-0">
           <p className="font-serif font-semibold text-sm text-[#1F1D1A] dark:text-[#EDE8E1]">
             Install OnDeck App

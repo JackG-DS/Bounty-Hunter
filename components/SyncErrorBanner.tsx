@@ -13,7 +13,7 @@ export const SyncErrorBanner: React.FC = () => {
   }
 
   return (
-    <div className="p-3.5 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] border-l-[3px] border-l-[#9E2A2B] dark:border-l-[#C94A4B] rounded text-xs sm:text-sm animate-fade-in flex items-start justify-between gap-2.5">
+    <div className="p-3.5 bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] border-l-[3px] border-l-[#9E2A2B] dark:border-l-[#C94A4B] rounded-md text-xs sm:text-sm animate-fade-in flex items-start justify-between gap-2.5">
       <div className="flex items-start gap-2.5 min-w-0">
         <AlertTriangle className="w-4 h-4 text-[#9E2A2B] dark:text-[#C94A4B] shrink-0 mt-0.5" />
         <div className="min-w-0">

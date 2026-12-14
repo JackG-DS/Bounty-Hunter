@@ -52,7 +52,7 @@ export const HistoryView: React.FC = () => {
       </div>
 
       {/* Weekly Bounty Collection Chart Card */}
-      <div className="p-4 sm:p-5 rounded bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-4">
+      <div className="p-4 sm:p-5 rounded-md bg-[#FFFDF9] dark:bg-[#1E1C1A] border border-[#E2DDD5] dark:border-[#2E2A26] space-y-4">
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div>
             <h3 className="font-mono tracking-widest uppercase text-xs font-semibold text-[#70685E] dark:text-[#8C8479]">
@@ -158,7 +158,7 @@ export const HistoryView: React.FC = () => {
 
       {/* Past Daily Logs */}
       {pastDates.length === 0 ? (
-        <div className="text-center py-10 px-4 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A]">
+        <div className="text-center py-10 px-4 rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A]">
           <h3 className="font-serif font-semibold text-[#1F1D1A] dark:text-[#EDE8E1] text-base">
             No Archived Daily Ledgers
           </h3>
@@ -167,7 +167,7 @@ export const HistoryView: React.FC = () => {
           </p>
         </div>
       ) : (
-        <div className="rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] divide-y divide-[#E2DDD5] dark:divide-[#2E2A26] overflow-hidden">
+        <div className="space-y-2.5">
           {pastDates.map((date) => {
             const tasks = getTasksForDate(date);
             const completed = tasks.filter((t) => t.completed).length;
@@ -176,11 +176,14 @@ export const HistoryView: React.FC = () => {
             const isExpanded = !!expandedDates[date];
 
             return (
-              <div key={date}>
+              <div
+                key={date}
+                className="rounded-md border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#FFFDF9] dark:bg-[#1E1C1A] overflow-hidden"
+              >
                 <button
                   type="button"
                   onClick={() => toggleExpand(date)}
-                  className="w-full min-h-[52px] px-4 py-3 flex items-center justify-between text-left hover:bg-[#F2EFE9]/40 dark:hover:bg-[#181615] transition-colors"
+                  className="w-full min-h-[52px] px-4 py-3 flex items-center justify-between text-left hover:bg-[#F2EFE9]/50 dark:hover:bg-[#181615] transition-colors"
                 >
                   <div>
                     <h4 className="font-serif font-semibold text-sm sm:text-base text-[#1F1D1A] dark:text-[#EDE8E1]">
@@ -193,7 +196,7 @@ export const HistoryView: React.FC = () => {
 
                   <div className="flex items-center gap-2">
                     {dateBounty > 0 && (
-                      <span className="font-mono text-xs tracking-wider font-semibold px-2 py-0.5 rounded-[2px] border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] text-[#8B5E3C] dark:text-[#D4A373]">
+                      <span className="font-mono text-xs tracking-wider font-semibold px-2 py-0.5 rounded-[4px] border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F2EFE9]/75 dark:bg-[#151413] text-[#8B5E3C] dark:text-[#D4A373]">
                         +${dateBounty}
                       </span>
                     )}
@@ -206,7 +209,7 @@ export const HistoryView: React.FC = () => {
                 </button>
 
                 {isExpanded && (
-                  <div className="bg-[#F2EFE9]/35 dark:bg-[#181615] border-t border-[#E2DDD5] dark:border-[#2E2A26] divide-y divide-[#E2DDD5]/70 dark:divide-[#2E2A26]/70">
+                  <div className="bg-[#F2EFE9]/60 dark:bg-[#181615] border-t border-[#E2DDD5] dark:border-[#2E2A26] divide-y divide-[#E2DDD5]/70 dark:divide-[#2E2A26]/70">
                     {tasks.map((task) => {
                       const val = getTaskBountyValue(task);
                       return (
@@ -216,18 +219,18 @@ export const HistoryView: React.FC = () => {
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <div
-                              className={`w-[18px] h-[18px] rounded-[3px] flex items-center justify-center shrink-0 ${
+                              className={`w-[18px] h-[18px] rounded-[4px] flex items-center justify-center shrink-0 ${
                                 task.completed
-                                  ? 'bg-[#8B5E3C] dark:bg-[#D4A373] text-[#FFFDF9] dark:text-[#151413]'
-                                  : 'border border-[#70685E]/60 dark:border-[#8C8479]/60 bg-[#FFFDF9] dark:bg-[#151413]'
+                                  ? 'bg-[#1F1D1A] dark:bg-[#EDE8E1] text-[#FFFDF9] dark:text-[#151413]'
+                                  : 'border border-[#70685E]/70 dark:border-[#8C8479]/70 bg-[#FFFDF9] dark:bg-[#151413]'
                               }`}
                             >
                               {task.completed && <Check className="w-3 h-3 stroke-[2.75]" />}
                             </div>
                             <span
-                              className={`text-sm font-sans break-words ${
+                              className={`text-sm font-sans font-medium break-words ${
                                 task.completed
-                                  ? 'opacity-55 text-[#70685E] dark:text-[#8C8479] line-through'
+                                  ? 'text-[#70685E] dark:text-[#8C8479] line-through'
                                   : 'text-[#1F1D1A] dark:text-[#EDE8E1]'
                               }`}
                             >
@@ -236,11 +239,11 @@ export const HistoryView: React.FC = () => {
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
                             {task.completed && (
-                              <span className="font-mono text-[10px] tracking-wider uppercase font-semibold text-[#9E2A2B] dark:text-[#C94A4B] border border-[#9E2A2B] dark:border-[#C94A4B] px-1.5 py-0.5 rounded-[2px] leading-none">
+                              <span className="font-mono text-[10px] tracking-wider uppercase font-semibold text-[#9E2A2B] dark:text-[#C94A4B] border border-[#9E2A2B] dark:border-[#C94A4B] px-1.5 py-0.5 rounded-[4px] leading-none">
                                 [CLAIMED]
                               </span>
                             )}
-                            <span className="font-mono text-xs tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] w-10 text-right">
+                            <span className="font-mono text-sm tracking-wider font-semibold text-[#8B5E3C] dark:text-[#D4A373] text-right">
                               ${val}
                             </span>
                           </div>
