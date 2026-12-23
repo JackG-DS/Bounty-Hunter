@@ -1026,8 +1026,8 @@ export const TaskProvider: React.FC<{ children: React.ReactNode }> = ({ children
           success: false,
           duplicate: true,
           message: isTargetTomorrow
-            ? 'Target is already on tomorrow’s leads'
-            : 'Target is already active on Most Wanted',
+            ? 'Task is already on tomorrow’s list'
+            : 'Task is already active on today’s list',
         };
       }
 
