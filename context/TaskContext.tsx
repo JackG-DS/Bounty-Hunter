@@ -147,6 +147,11 @@ interface TaskContextType {
   dismissCelebrationModal: () => void;
   triggerConfetti: () => void;
 
+  // New User Onboarding
+  isOnboardingOpen: boolean;
+  openOnboarding: () => void;
+  dismissOnboarding: () => void;
+
   // Settings & Storage
   settings: UserSettings;
   updateSettings: (newSettings: Partial<UserSettings>) => void;
@@ -182,9 +187,17 @@ export const TaskProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [supabaseConfig, setSupabaseConfig] = useState<SupabaseConfig>(StorageService.getSupabaseConfig());
   const [rolloverReport, setRolloverReport] = useState<RolloverReport | null>(null);
   const [celebrationModalTask, setCelebrationModalTask] = useState<DailyTask | null>(null);
+  const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
   const [isClientReady, setIsClientReady] = useState(false);
   const [clockTick, setClockTick] = useState(0);
   const isRefreshingRef = useRef(false);
+
+  // Show welcome onboarding modal once for new users
+  useEffect(() => {
+    if (!StorageService.hasSeenOnboarding()) {
+      setIsOnboardingOpen(true);
+    }
+  }, []);
 
   // Periodically re-evaluate logical date so open tabs roll over cleanly at reset_time (e.g., 04:00 AM)
   useEffect(() => {
@@ -1799,6 +1812,15 @@ export const TaskProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setCelebrationModalTask(null);
   }, []);
 
+  const openOnboarding = useCallback(() => {
+    setIsOnboardingOpen(true);
+  }, []);
+
+  const dismissOnboarding = useCallback(() => {
+    StorageService.markOnboardingSeen();
+    setIsOnboardingOpen(false);
+  }, []);
+
   // Clear all local data
   const clearAllLocalData = useCallback(() => {
     StorageService.clearAllData();
@@ -1878,6 +1900,9 @@ export const TaskProvider: React.FC<{ children: React.ReactNode }> = ({ children
         celebrationModalTask,
         dismissCelebrationModal,
         triggerConfetti,
+        isOnboardingOpen,
+        openOnboarding,
+        dismissOnboarding,
         settings,
         updateSettings,
         supabaseConfig,

@@ -11,6 +11,7 @@ import {
   Copy,
   Check,
   Database,
+  BookOpen,
 } from 'lucide-react';
 import { useTaskContext } from '@/context/TaskContext';
 import { SupabaseConfig } from '@/lib/types';
@@ -39,6 +40,7 @@ export const SettingsModal: React.FC = () => {
     clearAllLocalData,
     dailyTasks,
     poolTasks,
+    openOnboarding,
   } = useTaskContext();
 
   const [enabled, setEnabled] = useState(supabaseConfig.enabled);
@@ -347,6 +349,26 @@ create table if not exists public.user_settings (
             }`}
           >
             {settings.confettiEnabled ? 'ON' : 'OFF'}
+          </button>
+        </div>
+
+        {/* Welcome Guide */}
+        <div className="flex items-center justify-between gap-3 py-3 border-t border-[#E2DDD5] dark:border-[#2E2A26]">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-[#1F1D1A] dark:text-[#EDE8E1]">
+              How OnDeck Works
+            </p>
+            <p className="font-mono text-[11px] tracking-wider text-[#70685E] dark:text-[#8C8479] mt-0.5">
+              Reopen the welcome guide
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={openOnboarding}
+            className="h-10 px-3 rounded border border-[#E2DDD5] dark:border-[#2E2A26] bg-[#F7F5F0] dark:bg-[#151413] hover:border-[#8B5E3C] dark:hover:border-[#D4A373] text-[#1F1D1A] dark:text-[#EDE8E1] font-mono text-xs tracking-wider uppercase transition-colors flex items-center gap-1.5 shrink-0"
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>View Guide</span>
           </button>
         </div>
       </div>

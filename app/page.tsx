@@ -9,6 +9,7 @@ import { RecurringManager } from '@/components/RecurringManager';
 import { HistoryView } from '@/components/HistoryView';
 import { SettingsModal } from '@/components/SettingsModal';
 import { BonusCelebrationModal } from '@/components/BonusCelebrationModal';
+import { OnboardingModal } from '@/components/OnboardingModal';
 import { BottomNav } from '@/components/BottomNav';
 import { PWAInstallBanner } from '@/components/PWAInstallBanner';
 import { SyncErrorBanner } from '@/components/SyncErrorBanner';
@@ -88,6 +89,9 @@ export default function Home() {
 
       {/* Bonus Reward Celebration Modal */}
       <BonusCelebrationModal />
+
+      {/* New User Onboarding Modal */}
+      <OnboardingModal />
 
       {/* Centered Tactile Bottom Navigation Rail */}
       <BottomNav />

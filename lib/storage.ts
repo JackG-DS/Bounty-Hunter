@@ -18,6 +18,7 @@ const STORAGE_KEYS = {
   USER_ID: 'antigravity_user_id_v1',
   BOUNTY_META: 'antigravity_bounty_meta_v1',
   BOUNTY_LEDGER: 'antigravity_bounty_ledger_v1',
+  ONBOARDING_SEEN: 'ondeck_onboarding_seen_v1',
 };
 
 import {
@@ -385,6 +386,16 @@ export const StorageService = {
     localStorage.setItem(STORAGE_KEYS.BOUNTY_LEDGER, JSON.stringify(ledger));
   },
 
+  hasSeenOnboarding(): boolean {
+    if (typeof window === 'undefined') return true;
+    return localStorage.getItem(STORAGE_KEYS.ONBOARDING_SEEN) === 'true';
+  },
+
+  markOnboardingSeen(): void {
+    if (typeof window === 'undefined') return;
+    localStorage.setItem(STORAGE_KEYS.ONBOARDING_SEEN, 'true');
+  },
+
   clearAllData(): void {
     if (typeof window === 'undefined') return;
     localStorage.removeItem(STORAGE_KEYS.DAILY_TASKS);
@@ -394,5 +405,6 @@ export const StorageService = {
     localStorage.removeItem(STORAGE_KEYS.SYNC_QUEUE);
     localStorage.removeItem(STORAGE_KEYS.BOUNTY_META);
     localStorage.removeItem(STORAGE_KEYS.BOUNTY_LEDGER);
+    localStorage.removeItem(STORAGE_KEYS.ONBOARDING_SEEN);
   },
 };
